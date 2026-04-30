@@ -5,7 +5,7 @@ from .base import BaseModel, BaseTradingModel
 from .model_factory import ModelFactory
 from .model_types import ModelType
 
-# Importaciones condicionales para evitar errores
+# Conditional imports to avoid errors
 __all__ = [
     # Base classes
     "BaseModel",
@@ -15,7 +15,7 @@ __all__ = [
     "ModelType",
 ]
 
-# Transformers - importación condicional
+# Transformers - conditional import
 try:
     from .transformers import PatchTST, PatchTSTPredictor, PatchTSTTrainer
     __all__.extend(["PatchTST", "PatchTSTPredictor", "PatchTSTTrainer"])
@@ -28,7 +28,7 @@ try:
 except ImportError:
     pass
 
-# RL Agents - importación condicional
+# RL Agents - conditional import
 try:
     from .rl_agents import SACTradingAgent, TD3TradingAgent
     __all__.extend(["SACTradingAgent", "TD3TradingAgent"])

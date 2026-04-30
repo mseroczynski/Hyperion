@@ -1,6 +1,6 @@
 """Transformer-based models."""
 
-# Importaciones condicionales para evitar errores
+# Conditional imports to avoid errors
 __all__ = []
 
 try:

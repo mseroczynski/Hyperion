@@ -10,9 +10,9 @@ from typing import Dict, Any, Optional
 
 
 class SACTradingWrapper:
-    """Wrapper que permite usar SAC Agent en el framework de optimización"""
-    
-    def __init__(self, 
+    """Wrapper that allows using SAC Agent in the optimization framework"""
+
+    def __init__(self,
                  state_dim: int,
                  hidden_dims: tuple,
                  gamma: float = 0.99,
@@ -21,25 +21,25 @@ class SACTradingWrapper:
                  batch_size: int = 256,
                  replay_buffer_size: int = 100000):
         """
-        Inicializar wrapper SAC para trading
-        
+        Initialize SAC wrapper for trading
+
         Args:
-            state_dim: Dimensión del estado (será ajustada internamente)
-            hidden_dims: Dimensiones de las capas ocultas
-            gamma: Factor de descuento
-            tau: Factor de actualización suave
-            alpha: Coeficiente de entropía
-            batch_size: Tamaño del batch
-            replay_buffer_size: Tamaño del buffer de replay
+            state_dim: State dimension (adjusted internally)
+            hidden_dims: Hidden layer dimensions
+            gamma: Discount factor
+            tau: Soft update factor
+            alpha: Entropy coefficient
+            batch_size: Batch size
+            replay_buffer_size: Replay buffer size
         """
         try:
             from hyperion3.models.rl_agents.sac import SACAgent
-            
-            # Crear agente SAC con dimensiones apropiadas
-            # SAC espera action_dim=1 para acciones continuas
+
+            # Create SAC agent with appropriate dimensions
+            # SAC expects action_dim=1 for continuous actions
             self.agent = SACAgent(
                 state_dim=state_dim,
-                action_dim=1,  # Acción continua para posición
+                action_dim=1,  # Continuous action for position
                 hidden_dims=hidden_dims,
                 gamma=gamma,
                 tau=tau,
@@ -51,71 +51,71 @@ class SACTradingWrapper:
             self.initialized = True
             
         except Exception as e:
-            print(f"❌ Error inicializando SAC Agent: {e}")
+            print(f"❌ Error initializing SAC Agent: {e}")
             self.agent = None
             self.initialized = False
     
     def act(self, state: np.ndarray, deterministic: bool = False) -> np.ndarray:
         """
-        Seleccionar acción usando el agente SAC
-        
+        Select action using the SAC agent
+
         Args:
-            state: Estado del ambiente
-            deterministic: Si usar selección determinística
-            
+            state: Environment state
+            deterministic: Whether to use deterministic selection
+
         Returns:
-            Acción continua entre -1 y 1
+            Continuous action between -1 and 1
         """
         if not self.initialized:
-            return np.array([0.0])  # Acción neutral por defecto
-        
+            return np.array([0.0])  # Neutral action by default
+
         try:
-            # Asegurar que el estado tenga la forma correcta
+            # Ensure state has the correct shape
             if len(state.shape) == 1:
                 state = state.reshape(1, -1)
-            
-            # Si el estado es demasiado pequeño, rellenarlo
+
+            # If state is too small, pad it
             expected_dim = self.agent.state_dim
             if state.shape[1] < expected_dim:
-                # Pad con ceros
+                # Pad with zeros
                 padding = np.zeros((state.shape[0], expected_dim - state.shape[1]))
                 state = np.concatenate([state, padding], axis=1)
             elif state.shape[1] > expected_dim:
-                # Truncar
+                # Truncate
                 state = state[:, :expected_dim]
-            
-            # Usar el agente SAC para obtener acción
+
+            # Use SAC agent to get action
             action = self.agent.act(state.flatten(), deterministic=deterministic)
-            
+
             return action
-            
+
         except Exception as e:
-            print(f"⚠️ Warning en SACTradingWrapper.act: {e}")
-            return np.array([0.0])  # Acción neutral por defecto
-    
+            print(f"⚠️ Warning in SACTradingWrapper.act: {e}")
+            return np.array([0.0])  # Neutral action by default
+
     def select_action(self, state: np.ndarray, add_noise: bool = True) -> np.ndarray:
-        """Método compatible con interfaz de otros agentes"""
+        """Compatible with other agents' interface"""
         return self.act(state, deterministic=not add_noise)
-    
+
     def get_action(self, state: np.ndarray) -> np.ndarray:
-        """Método compatible con interfaz de otros agentes"""
+        """Compatible with other agents' interface"""
         return self.act(state, deterministic=False)
 
 
 def create_sac_trading_agent(config: Dict[str, Any]) -> Optional[SACTradingWrapper]:
     """
-    Crear agente SAC configurado para trading
-    
+    Create SAC agent configured for trading
+
     Args:
-        config: Diccionario con configuración del agente
-        
+        config: Agent configuration dict
+
     Returns:
-        SACTradingWrapper configurado o None si hay error
+        Configured SACTradingWrapper or None on error
     """
     try:
-        # Valores por defecto para configuración
+        # Default configuration values
         default_config = {
-            'state_dim': 50,  # Dimensión por defecto
+            'state_dim': 50,  # Default dimension
             'hidden_dims': (256, 256),
             'gamma': 0.99,
             'tau': 0.005,
@@ -124,7 +124,7 @@ def create_sac_trading_agent(config: Dict[str, Any]) -> Optional[SACTradingWrapp
             'replay_buffer_size': 100000
         }
         
-        # Combinar con configuración proporcionada
+        # Merge with provided configuration
         final_config = {**default_config, **config}
         
         # Crear wrapper

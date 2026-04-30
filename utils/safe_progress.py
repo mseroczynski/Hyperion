@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-🛡️ WRAPPER SEGURO PARA RICH PROGRESS
-Previene conflictos de múltiples displays activos
+🛡️ SAFE WRAPPER FOR RICH PROGRESS
+Prevents conflicts from multiple active displays
 """
 
 from rich.progress import Progress as RichProgress
@@ -10,32 +10,32 @@ import threading
 import time
 
 class SafeProgress:
-    """Progress wrapper que previene múltiples displays activos y forwarda métodos"""
-    
+    """Progress wrapper that prevents multiple active displays and forwards methods"""
+
     _active_progress = None
     _lock = threading.Lock()
-    
+
     def __init__(self, *args, **kwargs):
         self.args = args
         self.kwargs = kwargs
         self._progress = None
         self._is_active = False
         self._entered_progress = None
-    
+
     def __enter__(self):
         with self._lock:
-            # Esperar a que cualquier progress activo termine
+            # Wait for any active progress to finish
             while SafeProgress._active_progress is not None:
                 time.sleep(0.1)
-            
+
             self._progress = RichProgress(*self.args, **self.kwargs)
             SafeProgress._active_progress = self
             self._is_active = True
-            
-            # Retornar el objeto progress que tiene todos los métodos
+
+            # Return progress object that has all methods
             self._entered_progress = self._progress.__enter__()
             return self._entered_progress
-    
+
     def __exit__(self, exc_type, exc_val, exc_tb):
         result = None
         try:
@@ -47,8 +47,8 @@ class SafeProgress:
                     SafeProgress._active_progress = None
                 self._is_active = False
                 self._entered_progress = None
-        
+
         return result
 
-# Reemplazar Progress con SafeProgress
+# Replace Progress with SafeProgress
 Progress = SafeProgress

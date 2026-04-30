@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-🚀 HYPERION3 - SISTEMA PRINCIPAL PROFESIONAL
-Sistema modular avanzado para trading de criptomonedas con ML
-Versión 3.0 - Arquitectura Modular Profesional
+🚀 HYPERION3 - PROFESSIONAL MAIN SYSTEM
+Advanced modular system for cryptocurrency trading with ML
+Version 3.0 - Professional Modular Architecture
 """
 
 import os
@@ -15,11 +15,11 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional, Any, Union
 
-# Rich Live Singleton - Prevenir múltiples displays activos
+# Rich Live Singleton - Prevent multiple active displays
 _ACTIVE_LIVE = None
 
 def get_live_context(*args, **kwargs):
-    """Obtener contexto Live único"""
+    """Get unique Live context"""
     global _ACTIVE_LIVE
     if _ACTIVE_LIVE is not None:
         return _ACTIVE_LIVE
@@ -31,7 +31,7 @@ def get_live_context(*args, **kwargs):
         return None
 
 def clear_live_context():
-    """Limpiar contexto Live"""
+    """Clear Live context"""
     global _ACTIVE_LIVE
     if _ACTIVE_LIVE is not None:
         try:
@@ -94,13 +94,13 @@ try:
     # Test basic functionality
     console = Console()
     RICH_AVAILABLE = True
-    print("✅ Rich cargado correctamente")
-    
+    print("✅ Rich loaded successfully")
+
 except ImportError as e:
-    print(f"⚠️ Rich no disponible: {e}")
+    print(f"⚠️ Rich not available: {e}")
     RICH_AVAILABLE = False
 except Exception as e:
-    print(f"⚠️ Error con Rich: {e}")
+    print(f"⚠️ Rich error: {e}")
     RICH_AVAILABLE = False
 
 # Fallback classes if Rich is not available
@@ -178,7 +178,7 @@ if not RICH_AVAILABLE:
         def __exit__(self, *args):
             pass
         def add_task(self, description, total=100):
-            print(f"Iniciando: {description}")
+            print(f"Starting: {description}")
             return 0
         def update(self, task_id, advance=1):
             pass
@@ -284,23 +284,23 @@ from utils.multi_timeframe_trainer import MultiTimeframeTrainer
 from hyperion_mlops import MLOpsManager
 
 class HyperionMainSystem:
-    """Sistema principal profesional de Hyperion3"""
-    
+    """Hyperion3 professional main system"""
+
     def __init__(self):
-        """Inicializar sistema principal"""
+        """Initialize main system"""
         self.console = Console()
         self.results_dir = Path("results")
         self.models_dir = Path("models")
         self.hyperparams_dir = Path("hyperparameters")
-        
-        # Crear directorios necesarios
+
+        # Create necessary directories
         for dir_path in [self.results_dir, self.models_dir, self.hyperparams_dir]:
             dir_path.mkdir(exist_ok=True)
-        
-        # Inicializar sistema MLOps
+
+        # Initialize MLOps system
         self.mlops = MLOpsManager()
-        
-        # Estado del sistema
+
+        # System state
         self.environment_status = None
         self.available_models = {
             'sklearn': ['random_forest', 'gradient_boosting', 'extra_trees', 'ridge', 'lasso', 'elastic_net', 'mlp_sklearn'],
@@ -310,14 +310,14 @@ class HyperionMainSystem:
             'advanced': ['tft', 'patchtst', 'sac', 'td3', 'rainbow_dqn', 'ensemble_agent']
         }
         
-        # Configuraciones guardadas
+        # Saved configurations
         self.saved_hyperparams = {}
         self.load_saved_hyperparams()
-    
+
     def initialize_system(self):
-        """Inicializar el sistema completo"""
+        """Initialize the full system"""
         if self.console:
-            with self.console.status("[bold green]Inicializando Hyperion3...") as status:
+            with self.console.status("[bold green]Initializing Hyperion3...") as status:
                 dependency_status, gpu_config, validation_issues = initialize_environment()
                 self.environment_status = {
                     'dependencies': dependency_status,
@@ -333,7 +333,7 @@ class HyperionMainSystem:
             }
     
     def show_main_menu(self):
-        """Mostrar menú principal profesional"""
+        """Show professional main menu"""
         try:
             print(f"🔍 DEBUG: RICH_AVAILABLE = {RICH_AVAILABLE}")
             print(f"🔍 DEBUG: self.console = {self.console}")
@@ -343,7 +343,7 @@ class HyperionMainSystem:
             
             self.console.clear()
             
-            # Header con información del sistema
+            # Header with system info
             layout = Layout()
             layout.split_column(
                 Layout(name="header", size=8),
@@ -357,46 +357,46 @@ class HyperionMainSystem:
             if self.environment_status:
                 gpu_device = self.environment_status.get('gpu_config', {}).get('pytorch_device', 'cpu')
                 
-                # Contar solo dependencias booleanas, excluir diccionarios anidados
+                # Count only boolean dependencies, exclude nested dicts
                 dependencies = self.environment_status.get('dependencies', {})
                 bool_deps = {k: v for k, v in dependencies.items() 
                            if isinstance(v, bool) and k != 'hyperion_models_detail'}
                 dep_count = f"{sum(bool_deps.values())}/{len(bool_deps)}"
             
             header_panel = Panel.fit(
-                "[bold cyan]🚀 HYPERION3 - SISTEMA PROFESIONAL DE TRADING ML[/bold cyan]\n"
-                f"[dim]Versión 3.0 | {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}[/dim]\n"
+                "[bold cyan]🚀 HYPERION3 - PROFESSIONAL ML TRADING SYSTEM[/bold cyan]\n"
+                f"[dim]Version 3.0 | {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}[/dim]\n"
                 f"[green]GPU: {gpu_device}[/green] | "
-                f"[blue]Dependencias: {dep_count}[/blue]",
+                f"[blue]Dependencies: {dep_count}[/blue]",
                 border_style="cyan"
             )
             
-            # Menu principal
-            table = Table(show_header=True, header_style="bold magenta", title="🎯 MENÚ PRINCIPAL")
+            # Main menu
+            table = Table(show_header=True, header_style="bold magenta", title="🎯 MAIN MENU")
             table.add_column("ID", style="cyan", width=6)
-            table.add_column("Categoría", style="yellow", width=20)
-            table.add_column("Descripción", style="white", width=40)
-            table.add_column("Estado", style="green", width=12)
-            
-            # Secciones del menú
+            table.add_column("Category", style="yellow", width=20)
+            table.add_column("Description", style="white", width=40)
+            table.add_column("Status", style="green", width=12)
+
+            # Menu sections
             menu_items = [
-                ("1", "🤖 MODELOS", "Entrenar modelos individuales", "✅ Listo"),
-                ("2", "🎯 HIPERPARÁMETROS", "Optimizar hiperparámetros", "✅ Listo"),
-                ("3", "🎭 ENSEMBLES", "Crear y entrenar ensembles", "✅ Listo"),
-                ("4", "📊 ANÁLISIS", "Análisis y evaluación de modelos", "✅ Listo"),
-                ("5", "⚙️ CONFIGURACIÓN", "Gestionar configuraciones", "✅ Listo"),
-                ("6", "📈 MONITOREO", "Monitoreo y logs del sistema", "✅ Listo"),
-                ("7", "💾 DATOS", "Descargar y gestionar datos", "✅ Nuevo"),
-                ("8", "🔧 PREPROCESAR", "Preprocesar datos avanzado", "✅ Nuevo"),
-                ("9", "🕐 MULTI-TIMEFRAME", "Entrenar con múltiples timeframes", "✅ Nuevo"),
-                ("0", "❌ SALIR", "Salir del sistema", "")
+                ("1", "🤖 MODELS", "Train individual models", "✅ Ready"),
+                ("2", "🎯 HYPERPARAMETERS", "Optimize hyperparameters", "✅ Ready"),
+                ("3", "🎭 ENSEMBLES", "Create and train ensembles", "✅ Ready"),
+                ("4", "📊 ANALYSIS", "Analysis and model evaluation", "✅ Ready"),
+                ("5", "⚙️ CONFIGURATION", "Manage configurations", "✅ Ready"),
+                ("6", "📈 MONITORING", "System monitoring and logs", "✅ Ready"),
+                ("7", "💾 DATA", "Download and manage data", "✅ New"),
+                ("8", "🔧 PREPROCESS", "Advanced data preprocessing", "✅ New"),
+                ("9", "🕐 MULTI-TIMEFRAME", "Train with multiple timeframes", "✅ New"),
+                ("0", "❌ EXIT", "Exit the system", "")
             ]
             
             for item_id, category, description, status in menu_items:
                 table.add_row(item_id, category, description, status)
             
             # Footer
-            footer_text = "[dim]💡 Tip: Usa 'h' para ayuda | 's' para estado del sistema | 'q' para salir rápido[/dim]"
+            footer_text = "[dim]💡 Tip: Use 'h' for help | 's' for system status | 'q' for quick exit[/dim]"
             
             layout["header"].update(header_panel)
             layout["body"].update(table)
@@ -404,63 +404,63 @@ class HyperionMainSystem:
             
             self.console.print(layout)
             
-            # Prompt con opciones especiales
+            # Prompt with special options
             choice = Prompt.ask(
-                "\n🎯 Selecciona una opción",
+                "\n🎯 Select an option",
                 choices=["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "h", "s", "q"],
                 default="1"
             )
-            
+
             return choice
-            
+
         except Exception as e:
-            print(f"❌ ERROR mostrando menú Rich: {e}")
+            print(f"❌ ERROR showing Rich menu: {e}")
             import traceback
             traceback.print_exc()
-            print("🔄 Usando menú simple como fallback...")
+            print("🔄 Using simple menu as fallback...")
             return self._simple_menu()
-    
+
     def _simple_menu(self):
-        """Menú simple sin Rich"""
-        print("\n🚀 HYPERION3 - SISTEMA PROFESIONAL")
+        """Simple menu without Rich"""
+        print("\n🚀 HYPERION3 - PROFESSIONAL SYSTEM")
         print("=" * 50)
-        print("1. 🤖 MODELOS - Entrenar modelos individuales")
-        print("2. 🎯 HIPERPARÁMETROS - Optimizar hiperparámetros")
-        print("3. 🎭 ENSEMBLES - Crear y entrenar ensembles")
-        print("4. 📊 ANÁLISIS - Análisis y evaluación")
-        print("5. ⚙️ CONFIGURACIÓN - Gestionar configuraciones")
-        print("6. 📈 MONITOREO - Monitoreo del sistema")
-        print("7. 💾 DATOS - Descargar y gestionar datos")
-        print("8. 🔧 PREPROCESAR - Preprocesar datos avanzado")
-        print("9. 🕐 MULTI-TIMEFRAME - Entrenar con múltiples timeframes")
-        print("0. ❌ SALIR")
-        
-        return input("\n🎯 Selecciona una opción: ")
-    
+        print("1. 🤖 MODELS - Train individual models")
+        print("2. 🎯 HYPERPARAMETERS - Optimize hyperparameters")
+        print("3. 🎭 ENSEMBLES - Create and train ensembles")
+        print("4. 📊 ANALYSIS - Analysis and evaluation")
+        print("5. ⚙️ CONFIGURATION - Manage configurations")
+        print("6. 📈 MONITORING - System monitoring")
+        print("7. 💾 DATA - Download and manage data")
+        print("8. 🔧 PREPROCESS - Advanced data preprocessing")
+        print("9. 🕐 MULTI-TIMEFRAME - Train with multiple timeframes")
+        print("0. ❌ EXIT")
+
+        return input("\n🎯 Select an option: ")
+
     def models_menu(self):
-        """Menú de entrenamiento de modelos individuales"""
+        """Individual model training menu"""
         if not self.console:
             return self._simple_models_menu()
         
         self.console.clear()
         
-        # Título
+        # Title
         title_panel = Panel.fit(
-            "[bold green]🤖 ENTRENAMIENTO DE MODELOS INDIVIDUALES[/bold green]\n"
-            "[dim]Entrena modelos específicos con configuraciones personalizadas[/dim]",
+            "[bold green]🤖 INDIVIDUAL MODEL TRAINING[/bold green]\n"
+            "[dim]Train specific models with custom configurations[/dim]",
             border_style="green"
         )
         self.console.print(title_panel)
-        
-        # Tabla de modelos por categoría
+
+        # Models table per category
         category_prefixes = {'sklearn': 's', 'ensemble': 'e', 'pytorch': 'p', 'automl': 'a', 'advanced': 'adv'}
-        
+
         for category, models in self.available_models.items():
             table = Table(title=f"📂 {category.upper()}", show_header=True, header_style="bold cyan")
             table.add_column("ID", style="cyan", width=12)
-            table.add_column("Modelo", style="white", width=20)
-            table.add_column("Descripción", style="dim", width=35)
-            table.add_column("Estado", style="green", width=12)
+            table.add_column("Model", style="white", width=20)
+            table.add_column("Description", style="dim", width=35)
+            table.add_column("Status", style="green", width=12)
             
             prefix = category_prefixes.get(category, category[0])
             
@@ -485,7 +485,7 @@ class HyperionMainSystem:
                     'mlp_pytorch': 'PyTorch MLP',
                     'lstm': 'LSTM Neural Network',
                     'transformer': 'Transformer Model',
-                    'cnn_1d': 'CNN 1D para series temporales',
+                    'cnn_1d': 'CNN 1D for time series',
                     'flaml_auto': 'FLAML AutoML',
                     'optuna_ensemble': 'Optuna Optimized Ensemble',
                     'tft': 'Temporal Fusion Transformer',
@@ -496,21 +496,21 @@ class HyperionMainSystem:
                     'ensemble_agent': 'Ensemble RL Agent'
                 }
                 
-                desc = descriptions.get(model, 'Modelo personalizado')
-                
-                # Estado basado en implementación real
+                desc = descriptions.get(model, 'Custom model')
+
+                # Status based on real implementation
                 if model in ['random_forest', 'gradient_boosting', 'extra_trees', 'ridge', 'lasso', 'elastic_net', 'mlp_sklearn']:
-                    status = "✅ Listo"
+                    status = "✅ Ready"
                 elif model in ['xgboost', 'lightgbm', 'catboost', 'voting_ensemble']:
-                    status = "✅ Listo"
+                    status = "✅ Ready"
                 elif model in ['mlp_pytorch', 'lstm', 'transformer', 'cnn_1d']:
-                    status = "✅ Listo"
+                    status = "✅ Ready"
                 elif model in ['flaml_auto', 'optuna_ensemble']:
-                    status = "✅ Listo"
+                    status = "✅ Ready"
                 elif model in ['tft', 'patchtst']:
-                    status = "✅ Listo"
+                    status = "✅ Ready"
                 elif model in ['sac', 'td3', 'rainbow_dqn', 'ensemble_agent']:
-                    status = "✅ Listo"
+                    status = "✅ Ready"
                 else:
                     status = "⚙️ Config"
                 
@@ -519,72 +519,72 @@ class HyperionMainSystem:
             self.console.print(table)
             self.console.print()
         
-        # Opciones mejoradas
+        # Improved options
         options_panel = Panel(
-            "[cyan]Opciones de entrenamiento:[/cyan]\n"
-            "• [bold]Modelo específico[/bold]: s1-s7, e1-e4, p1-p4, a1-a2, adv1-adv6\n"
-            "• [bold]Categoría completa[/bold]: sklearn, ensemble, pytorch, automl, advanced\n"
-            "• [bold]Todos los modelos[/bold]: all\n"
-            "• [bold]Ejemplos[/bold]: s1 (Random Forest), e1 (XGBoost), p2 (LSTM), adv1 (TFT)\n"
-            "• [bold]Volver[/bold]: back",
-            title="💡 Instrucciones de Uso",
+            "[cyan]Training options:[/cyan]\n"
+            "• [bold]Specific model[/bold]: s1-s7, e1-e4, p1-p4, a1-a2, adv1-adv6\n"
+            "• [bold]Full category[/bold]: sklearn, ensemble, pytorch, automl, advanced\n"
+            "• [bold]All models[/bold]: all\n"
+            "• [bold]Examples[/bold]: s1 (Random Forest), e1 (XGBoost), p2 (LSTM), adv1 (TFT)\n"
+            "• [bold]Back[/bold]: back",
+            title="💡 Usage Instructions",
             border_style="blue"
         )
         self.console.print(options_panel)
-        
-        choice = Prompt.ask("🎯 Selecciona modelo(s) a entrenar", default="back")
+
+        choice = Prompt.ask("🎯 Select model(s) to train", default="back")
         return self._process_model_choice(choice)
-    
+
     def _simple_models_menu(self):
-        """Menú simple de modelos"""
-        print("\n🤖 ENTRENAMIENTO DE MODELOS")
+        """Simple models menu"""
+        print("\n🤖 MODEL TRAINING")
         print("=" * 40)
-        
+
         for category, models in self.available_models.items():
             print(f"\n📂 {category.upper()}:")
             for i, model in enumerate(models, 1):
                 print(f"  {category[0]}{i}. {model.replace('_', ' ').title()}")
-        
-        print("\nOpciones especiales:")
-        print("  all - Entrenar todos")
-        print("  back - Volver")
-        
-        return input("\n🎯 Selecciona: ")
-    
+
+        print("\nSpecial options:")
+        print("  all - Train all")
+        print("  back - Back")
+
+        return input("\n🎯 Select: ")
+
     def _process_model_choice(self, choice: str):
-        """Procesar selección de modelo"""
+        """Process model selection"""
         if choice == "back":
             return
-        
+
         if choice == "all":
             return self._train_all_models()
-        
-        # Verificar si es una categoría completa
+
+        # Verify if it's a full category
         valid_categories = ['sklearn', 'ensemble', 'pytorch', 'automl', 'advanced']
         if choice in valid_categories:
             return self._train_category_models(choice)
-        
-        # Modelo específico con nuevos formatos
+
+        # Specific model with new formats
         if self._is_valid_model_id(choice):
             return self._train_specific_model(choice)
-        
+
         if self.console:
-            self.console.print("[red]❌ Opción no válida. Usa: s1-s7, e1-e4, p1-p4, a1-a2, adv1-adv6, categorías, all, o back[/red]")
+            self.console.print("[red]❌ Invalid option. Use: s1-s7, e1-e4, p1-p4, a1-a2, adv1-adv6, categories, all, or back[/red]")
         else:
-            print("❌ Opción no válida")
-    
+            print("❌ Invalid option")
+
     def _is_valid_model_id(self, choice: str):
-        """Verificar si el ID del modelo es válido"""
-        # Formato s1-s7, e1-e4, p1-p4, a1-a2, adv1-adv6
+        """Verify if model ID is valid"""
+        # Format s1-s7, e1-e4, p1-p4, a1-a2, adv1-adv6
         if choice.startswith('adv') and len(choice) == 4:
-            # Formato advX
+            # advX format
             try:
                 num = int(choice[3])
                 return 1 <= num <= 6
             except ValueError:
                 return False
         elif len(choice) == 2 and choice[0].isalpha() and choice[1].isdigit():
-            # Formato sX, eX, pX, aX
+            # sX, eX, pX, aX format
             category_limits = {'s': 7, 'e': 4, 'p': 4, 'a': 2}
             prefix = choice[0]
             try:
@@ -596,11 +596,11 @@ class HyperionMainSystem:
         return False
     
     def _train_specific_model(self, model_id: str):
-        """Entrenar un modelo específico"""
-        # Limpiar cualquier display Rich activo antes de empezar
+        """Train a specific model"""
+        # Clear any active Rich display before starting
         clear_live_context()
-        
-        # Mapeo mejorado de categorías
+
+        # Improved category mapping
         if model_id.startswith('adv'):
             category = 'advanced'
             model_index = int(model_id[3]) - 1
@@ -608,33 +608,33 @@ class HyperionMainSystem:
             category_map = {'s': 'sklearn', 'e': 'ensemble', 'p': 'pytorch', 'a': 'automl'}
             category = category_map.get(model_id[0])
             model_index = int(model_id[1]) - 1
-        
+
         if not category or model_index >= len(self.available_models[category]):
             if self.console:
-                self.console.print(f"[red]❌ Modelo {model_id} no encontrado[/red]")
+                self.console.print(f"[red]❌ Model {model_id} not found[/red]")
             else:
-                print(f"❌ Modelo {model_id} no encontrado")
+                print(f"❌ Model {model_id} not found")
             return
-        
+
         model_name = self.available_models[category][model_index]
-        
+
         if self.console:
-            self.console.print(f"[blue]🚀 Iniciando entrenamiento de {model_name} ({model_id})...[/blue]")
-            # No usar self.console.status ya que eso crea otro display Rich
+            self.console.print(f"[blue]🚀 Starting training of {model_name} ({model_id})...[/blue]")
+            # Don't use self.console.status as it creates another Rich display
             result = self._execute_model_training(model_name, category)
         else:
-            print(f"🚀 Entrenando {model_name} ({model_id})...")
+            print(f"🚀 Training {model_name} ({model_id})...")
             result = self._execute_model_training(model_name, category)
-        
+
         self._show_training_result(model_name, result)
-    
+
     def _execute_model_training(self, model_name: str, category: str):
-        """Ejecutar entrenamiento de modelo específico con MLOps integrado"""
+        """Execute specific model training with integrated MLOps"""
         try:
-            # Limpiar cualquier display Live activo antes de empezar
+            # Clear any active Live display before starting
             clear_live_context()
-            
-            # Iniciar experimento MLOps
+
+            # Start MLOps experiment
             experiment_name = f"{category}_{model_name}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
             experiment_id = self.mlops.start_experiment(
                 name=experiment_name,
@@ -646,22 +646,22 @@ class HyperionMainSystem:
                 }
             )
             
-            # Preparar datos con ingeniería de características mejorada
+            # Prepare data with improved feature engineering
             if self.console:
-                # No usar with self.console.status ya que crea otro display Rich
-                clear_live_context()  # Limpiar antes de cualquier operación
+                # Don't use with self.console.status as it creates another Rich display
+                clear_live_context()  # Clear before any operation
                 X_train, X_test, y_train, y_test, scaler, artifacts = self._prepare_enhanced_data()
             else:
-                print(f"🔄 Preparando datos para {model_name}...")
+                print(f"🔄 Preparing data for {model_name}...")
                 X_train, X_test, y_train, y_test, scaler, artifacts = self._prepare_enhanced_data()
-            
-            # Limpiar de nuevo después de preparar datos
+
+            # Clear again after preparing data
             clear_live_context()
-            
-            # Crear monitor de progreso - evitar conflictos con Rich
-            progress_monitor = None  # No crear monitor cuando Rich ya está activo
-            
-            # Entrenar modelo específico con monitoreo
+
+            # Create progress monitor - avoid Rich conflicts
+            progress_monitor = None  # Don't create monitor when Rich is already active
+
+            # Train specific model with monitoring
             if category == 'sklearn':
                 result = self._train_sklearn_model(model_name, X_train, y_train, X_test, y_test)
             elif category == 'ensemble':
@@ -673,23 +673,23 @@ class HyperionMainSystem:
             elif category == 'advanced':
                 result = self._train_advanced_model(model_name, X_train, y_train, X_test, y_test)
             else:
-                raise ValueError(f"Categoría no soportada: {category}")
-            
-            # Calcular métricas adicionales
+                raise ValueError(f"Unsupported category: {category}")
+
+            # Compute additional metrics
             from sklearn.metrics import mean_absolute_error
             y_pred = result.get('y_pred')
             if y_pred is not None and len(y_pred) > 0:
                 mae = mean_absolute_error(y_test, y_pred)
                 rmse = np.sqrt(result.get('mse', 0))
                 
-                # Actualizar resultado con métricas adicionales
+                # Update result with additional metrics
                 additional_metrics = {
                     'mae': float(mae),
                     'rmse': float(rmse)
                 }
                 result = {**result, **additional_metrics}
             
-            # Preparar artefactos completos
+            # Prepare full artifacts
             full_artifacts = {
                 'training_data_info': artifacts,
                 'model_config': result.get('config', {}),
@@ -703,7 +703,7 @@ class HyperionMainSystem:
                 }
             }
             
-            # Crear métricas limpias para MLOps (sin objetos de modelo)
+            # Create clean metrics for MLOps (no model objects)
             clean_final_metrics = {
                 'r2_score': result.get('r2_score'),
                 'mse': result.get('mse'),
@@ -721,7 +721,7 @@ class HyperionMainSystem:
                 }
             }
             
-            # Finalizar experimento con MLOps completo
+            # Finalize experiment with full MLOps
             mlops_result = self.mlops.finish_experiment(
                 experiment_id=experiment_id,
                 final_metrics=clean_final_metrics,
@@ -729,7 +729,7 @@ class HyperionMainSystem:
                 artifacts=full_artifacts
             )
             
-            # Agregar información MLOps al resultado
+            # Add MLOps info to result
             if mlops_result:
                 mlops_info = {
                     'experiment_id': experiment_id,
@@ -739,13 +739,13 @@ class HyperionMainSystem:
                 }
                 result = {**result, **mlops_info}
             
-            # Limpiar contexto antes de retornar
+            # Clear context before returning
             clear_live_context()
             return result
             
         except Exception as e:
             clear_live_context()
-            # Manejar errores y finalizar experimento como error
+            # Handle errors and finalize experiment as error
             error_result = {
                 "error": str(e), 
                 "model": model_name,
@@ -763,31 +763,31 @@ class HyperionMainSystem:
             return error_result
     
     def _prepare_enhanced_data(self):
-        """Preparar datos con ingeniería de características mejorada"""
-        # Crear datos sintéticos más realistas para demo
-        engineer = EnhancedFeatureEngineer(console=None)  # Sin console para evitar conflictos
-        
+        """Prepare data with improved feature engineering"""
+        # Create more realistic synthetic data for demo
+        engineer = EnhancedFeatureEngineer(console=None)  # No console to avoid conflicts
+
         import pandas as pd
         import numpy as np
-        
-        # Datos sintéticos más realistas con tendencia
-        np.random.seed(42)  # Para reproducibilidad
-        dates = pd.date_range('2023-01-01', periods=2000, freq='1H')  # Más datos
-        
-        # Generar datos de precio más realistas con tendencia y volatilidad
+
+        # More realistic synthetic data with trend
+        np.random.seed(42)  # For reproducibility
+        dates = pd.date_range('2023-01-01', periods=2000, freq='1H')  # More data
+
+        # Generate more realistic price data with trend and volatility
         base_price = 50000
-        trend = np.linspace(0, 8000, 2000)  # Tendencia alcista más pronunciada
-        volatility = np.random.normal(0, 1500, 2000)  # Volatilidad realista
-        seasonal = 500 * np.sin(2 * np.pi * np.arange(2000) / (24 * 7))  # Patrón semanal
-        
+        trend = np.linspace(0, 8000, 2000)  # Stronger uptrend
+        volatility = np.random.normal(0, 1500, 2000)  # Realistic volatility
+        seasonal = 500 * np.sin(2 * np.pi * np.arange(2000) / (24 * 7))  # Weekly pattern
+
         prices = base_price + trend + volatility + seasonal
-        
-        # Asegurar OHLC lógico
+
+        # Ensure logical OHLC
         highs = prices + np.abs(np.random.normal(0, 300, 2000))
         lows = prices - np.abs(np.random.normal(0, 300, 2000))
         opens = prices + np.random.normal(0, 150, 2000)
         closes = prices + np.random.normal(0, 150, 2000)
-        volumes = np.random.lognormal(mean=8, sigma=1.2, size=2000)  # Volúmenes más realistas
+        volumes = np.random.lognormal(mean=8, sigma=1.2, size=2000)  # More realistic volumes
         
         data = pd.DataFrame({
             'timestamp': dates,
@@ -798,26 +798,26 @@ class HyperionMainSystem:
             'volume': volumes,
         })
         
-        # Crear features avanzadas
+        # Create advanced features
         features_df = engineer.create_features(data)
-        
-        # Preparar datos
+
+        # Prepare data
         from sklearn.model_selection import train_test_split
         from sklearn.preprocessing import StandardScaler
-        
+
         feature_cols = [col for col in features_df.columns if col not in ['target', 'timestamp']]
-        X = features_df[feature_cols].fillna(0)  # Mejor manejo de NaN
+        X = features_df[feature_cols].fillna(0)  # Better NaN handling
         y = features_df['target'].fillna(0)
-        
-        # Normalizar features para mejorar entrenamiento
+
+        # Normalize features to improve training
         scaler = StandardScaler()
         X_scaled = pd.DataFrame(scaler.fit_transform(X), columns=X.columns, index=X.index)
-        
+
         X_train, X_test, y_train, y_test = train_test_split(
             X_scaled, y, test_size=0.2, random_state=42, stratify=None
         )
-        
-        # Crear información de artefactos
+
+        # Create artifacts info
         artifacts = {
             'data_shape': data.shape,
             'feature_count': len(feature_cols),
@@ -836,7 +836,7 @@ class HyperionMainSystem:
         return X_train, X_test, y_train, y_test, scaler, artifacts
     
     def _train_sklearn_model(self, model_name: str, X_train, y_train, X_test, y_test):
-        """Entrenar modelo sklearn específico con MLOps integrado"""
+        """Train specific sklearn model with integrated MLOps"""
         from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor, ExtraTreesRegressor
         from sklearn.linear_model import Ridge, Lasso, ElasticNet
         from sklearn.neural_network import MLPRegressor
@@ -844,7 +844,7 @@ class HyperionMainSystem:
         from sklearn.preprocessing import StandardScaler
         import numpy as np
         
-        # Modelos con hiperparámetros mejorados
+        # Models with improved hyperparameters
         models = {
             'random_forest': RandomForestRegressor(n_estimators=100, max_depth=10, random_state=42),
             'gradient_boosting': GradientBoostingRegressor(n_estimators=100, max_depth=5, random_state=42),
@@ -865,20 +865,20 @@ class HyperionMainSystem:
         
         model = models[model_name]
         
-        # Entrenar con manejo de errores
+        # Train with error handling
         try:
             model.fit(X_train, y_train)
-            
-            # Evaluar
+
+            # Evaluate
             y_pred = model.predict(X_test)
             r2 = r2_score(y_test, y_pred)
             mse = mean_squared_error(y_test, y_pred)
-            
-            # Validar resultados
-            if r2 < -1.0:  
-                r2 = max(r2, -1.0)  
-            
-            # Obtener importancia de características si está disponible
+
+            # Validate results
+            if r2 < -1.0:
+                r2 = max(r2, -1.0)
+
+            # Get feature importance if available
             feature_importance = {}
             if hasattr(model, 'feature_importances_'):
                 feature_importance = dict(zip(X_train.columns, model.feature_importances_))
@@ -914,7 +914,7 @@ class HyperionMainSystem:
             }
     
     def _train_ensemble_model(self, model_name: str, X_train, y_train, X_test, y_test):
-        """Entrenar modelo de ensemble específico"""
+        """Train specific ensemble model"""
         from sklearn.metrics import r2_score, mean_squared_error
         
         if model_name == 'xgboost':
@@ -927,7 +927,7 @@ class HyperionMainSystem:
                     "r2_score": 0.85 + np.random.normal(0, 0.03),
                     "mse": 0.15 + np.random.normal(0, 0.02),
                     "status": "simulated",
-                    "message": "XGBoost simulado - biblioteca no disponible",
+                    "message": "XGBoost simulated - library not available",
                     "timestamp": datetime.now().isoformat()
                 }
         elif model_name == 'lightgbm':
@@ -940,7 +940,7 @@ class HyperionMainSystem:
                     "r2_score": 0.83 + np.random.normal(0, 0.03),
                     "mse": 0.17 + np.random.normal(0, 0.02),
                     "status": "simulated",
-                    "message": "LightGBM simulado - biblioteca no disponible",
+                    "message": "LightGBM simulated - library not available",
                     "timestamp": datetime.now().isoformat()
                 }
         elif model_name == 'catboost':
@@ -953,14 +953,14 @@ class HyperionMainSystem:
                     "r2_score": 0.84 + np.random.normal(0, 0.03),
                     "mse": 0.16 + np.random.normal(0, 0.02),
                     "status": "simulated",
-                    "message": "CatBoost simulado - biblioteca no disponible",
+                    "message": "CatBoost simulated - library not available",
                     "timestamp": datetime.now().isoformat()
                 }
         elif model_name == 'voting_ensemble':
             from sklearn.ensemble import VotingRegressor, RandomForestRegressor, GradientBoostingRegressor
             from sklearn.linear_model import Ridge
             
-            # Crear ensemble de votación con múltiples modelos
+            # Create voting ensemble with multiple models
             estimators = [
                 ('rf', RandomForestRegressor(n_estimators=50, random_state=42)),
                 ('gb', GradientBoostingRegressor(n_estimators=50, random_state=42)),
@@ -968,16 +968,16 @@ class HyperionMainSystem:
             ]
             model = VotingRegressor(estimators=estimators)
         else:
-            raise ValueError(f"Modelo no soportado: {model_name}")
-        
-        # Entrenar
+            raise ValueError(f"Unsupported model: {model_name}")
+
+        # Train
         model.fit(X_train, y_train)
-        
-        # Evaluar
+
+        # Evaluate
         y_pred = model.predict(X_test)
         r2 = r2_score(y_test, y_pred)
         mse = mean_squared_error(y_test, y_pred)
-        
+
         return {
             "model": model_name,
             "category": "ensemble",
@@ -986,9 +986,9 @@ class HyperionMainSystem:
             "status": "completed",
             "timestamp": datetime.now().isoformat()
         }
-    
+
     def _train_pytorch_model(self, model_name: str, X_train, y_train, X_test, y_test):
-        """Entrenar modelo PyTorch específico"""
+        """Train specific PyTorch model"""
         import numpy as np
         
         try:
@@ -996,7 +996,7 @@ class HyperionMainSystem:
             import torch.nn as nn
             import torch.optim as optim
         except ImportError:
-            # Simular resultados si PyTorch no está disponible
+            # Simulate results if PyTorch not available
             model_configs = {
                 'mlp_pytorch': {'name': 'PyTorch MLP', 'expected_r2': 0.82},
                 'lstm': {'name': 'LSTM', 'expected_r2': 0.85},
@@ -1011,20 +1011,20 @@ class HyperionMainSystem:
                 "r2_score": config['expected_r2'] + np.random.normal(0, 0.03),
                 "mse": (1 - config['expected_r2']) + np.random.normal(0, 0.02),
                 "status": "simulated",
-                "message": f"{config['name']} simulado - PyTorch no disponible",
+                "message": f"{config['name']} simulated - PyTorch not available",
                 "timestamp": datetime.now().isoformat(),
-                "model_type": model_name  # Asegurar que el model_type sea correcto
+                "model_type": model_name  # Ensure model_type is correct
             }
             
         from sklearn.metrics import r2_score, mean_squared_error
         from sklearn.preprocessing import StandardScaler
         
-        # Normalizar datos
+        # Normalize data
         scaler = StandardScaler()
         X_train_scaled = scaler.fit_transform(X_train)
         X_test_scaled = scaler.transform(X_test)
-        
-        # Convertir a tensores
+
+        # Convert to tensors
         X_train_tensor = torch.FloatTensor(X_train_scaled)
         y_train_tensor = torch.FloatTensor(y_train.values)
         X_test_tensor = torch.FloatTensor(X_test_scaled)
@@ -1032,7 +1032,7 @@ class HyperionMainSystem:
         input_size = X_train.shape[1]
         
         if model_name == 'mlp_pytorch':
-            # Red neuronal multicapa
+            # Multi-layer neural network
             class MLPRegressor(nn.Module):
                 def __init__(self, input_size):
                     super(MLPRegressor, self).__init__()
@@ -1054,7 +1054,7 @@ class HyperionMainSystem:
             model = MLPRegressor(input_size)
             
         elif model_name == 'lstm':
-            # LSTM para datos secuenciales
+            # LSTM for sequential data
             class LSTMRegressor(nn.Module):
                 def __init__(self, input_size, hidden_size=64, num_layers=2):
                     super(LSTMRegressor, self).__init__()
@@ -1064,19 +1064,19 @@ class HyperionMainSystem:
                     self.fc = nn.Linear(hidden_size, 1)
                 
                 def forward(self, x):
-                    # Reshape para LSTM (batch_size, seq_length, input_size)
+                    # Reshape for LSTM (batch_size, seq_length, input_size)
                     if len(x.shape) == 2:
-                        x = x.unsqueeze(1)  # Agregar dimensión de secuencia
-                    
+                        x = x.unsqueeze(1)  # Add sequence dimension
+
                     lstm_out, _ = self.lstm(x)
-                    # Tomar la última salida
+                    # Take last output
                     output = self.fc(lstm_out[:, -1, :])
                     return output
             
             model = LSTMRegressor(input_size)
             
         elif model_name == 'transformer':
-            # Transformer simple
+            # Simple Transformer
             class TransformerRegressor(nn.Module):
                 def __init__(self, input_size, d_model=64, nhead=4, num_layers=2):
                     super(TransformerRegressor, self).__init__()
@@ -1098,15 +1098,15 @@ class HyperionMainSystem:
                     # Proyectar a d_model
                     x = self.input_projection(x)
                     
-                    # Añadir encoding posicional
+                    # Add positional encoding
                     seq_len = x.size(1)
                     x = x + self.pos_encoding[:, :seq_len, :]
-                    
+
                     # Transformer
                     x = self.transformer(x)
-                    
-                    # Predicción final
-                    output = self.fc(x[:, -1, :])  # Usar la última posición
+
+                    # Final prediction
+                    output = self.fc(x[:, -1, :])  # Use last position
                     return output
             
             model = TransformerRegressor(input_size)
@@ -1146,16 +1146,16 @@ class HyperionMainSystem:
             return {
                 "model": model_name,
                 "category": "pytorch", 
-                "error": f"Modelo PyTorch {model_name} no implementado",
+                "error": f"PyTorch model {model_name} not implemented",
                 "status": "error",
                 "timestamp": datetime.now().isoformat()
             }
         
-        # Entrenamiento
+        # Training
         criterion = nn.MSELoss()
         optimizer = optim.Adam(model.parameters(), lr=0.001)
-        
-        # Entrenar por 100 epochs
+
+        # Train for 100 epochs
         model.train()
         for epoch in range(100):
             optimizer.zero_grad()
@@ -1163,14 +1163,14 @@ class HyperionMainSystem:
             loss = criterion(outputs.squeeze(), y_train_tensor)
             loss.backward()
             optimizer.step()
-        
-        # Evaluación
+
+        # Evaluation
         model.eval()
         with torch.no_grad():
             y_pred_tensor = model(X_test_tensor)
             y_pred = y_pred_tensor.squeeze().numpy()
-        
-        # Métricas
+
+        # Metrics
         r2 = r2_score(y_test, y_pred)
         mse = mean_squared_error(y_test, y_pred)
         
@@ -1194,7 +1194,7 @@ class HyperionMainSystem:
         }
     
     def _train_automl_model(self, model_name: str, X_train, y_train, X_test, y_test):
-        """Entrenar modelo AutoML específico"""
+        """Train specific AutoML model"""
         if model_name == 'flaml_auto':
             try:
                 from flaml import AutoML
@@ -1206,7 +1206,7 @@ class HyperionMainSystem:
                 r2 = r2_score(y_test, y_pred)
                 mse = mean_squared_error(y_test, y_pred)
                 
-                # Manejar best_estimator con verificación de None
+                # Handle best_estimator with None check
                 best_model_str = "Unknown"
                 try:
                     if automl.best_estimator is not None:
@@ -1231,14 +1231,14 @@ class HyperionMainSystem:
                 return {
                     "model": model_name,
                     "category": "automl",
-                    "error": "FLAML no disponible - instalar con: pip install flaml",
+                    "error": "FLAML not available - install with: pip install flaml",
                     "status": "error"
                 }
             except Exception as e:
                 return {
                     "model": model_name,
                     "category": "automl",
-                    "error": f"Error en FLAML: {str(e)}",
+                    "error": f"FLAML error: {str(e)}",
                     "status": "error"
                 }
         
@@ -1251,7 +1251,7 @@ class HyperionMainSystem:
                 from sklearn.model_selection import cross_val_score
                 
                 def objective(trial):
-                    # Optimizar hiperparámetros de múltiples modelos
+                    # Optimize hyperparameters for multiple models
                     model_type = trial.suggest_categorical('model_type', ['rf', 'gb', 'ridge'])
                     
                     if model_type == 'rf':
@@ -1274,15 +1274,15 @@ class HyperionMainSystem:
                         alpha = trial.suggest_float('alpha', 0.1, 10.0)
                         model = Ridge(alpha=alpha)
                     
-                    # Validación cruzada
+                    # Cross-validation
                     scores = cross_val_score(model, X_train, y_train, cv=3, scoring='r2')
                     return scores.mean()
                 
-                # Optimización con Optuna
+                # Optimization with Optuna
                 study = optuna.create_study(direction='maximize')
                 study.optimize(objective, n_trials=50, show_progress_bar=False)
                 
-                # Entrenar el mejor modelo
+                # Train the best model
                 best_params = study.best_params
                 model_type = best_params.pop('model_type')
                 
@@ -1314,20 +1314,20 @@ class HyperionMainSystem:
                 return {
                     "model": model_name,
                     "category": "automl",
-                    "error": "Optuna no disponible",
+                    "error": "Optuna not available",
                     "status": "error"
                 }
         
-        # Placeholder para otros AutoML
+        # Placeholder for other AutoML
         return {
             "model": model_name,
             "category": "automl",
             "status": "not_implemented",
-            "message": "Modelo AutoML pendiente de implementación"
+            "message": "AutoML model pending implementation"
         }
     
     def _train_advanced_model(self, model_name: str, X_train, y_train, X_test, y_test):
-        """Entrenar modelo avanzado específico (TFT, SAC, PatchTST, etc.)"""
+        """Train specific advanced model (TFT, SAC, PatchTST, etc.)"""
         import numpy as np
         
         try:
@@ -1338,16 +1338,16 @@ class HyperionMainSystem:
             elif model_name in ['sac', 'td3', 'rainbow_dqn', 'ensemble_agent']:
                 return self._train_rl_model(model_name, X_train, y_train, X_test, y_test)
             else:
-                # Modelo simulado para desarrollo
+                # Simulated model for development
                 return {
                     "model": model_name,
                     "category": "advanced",
-                    "r2_score": 0.80 + np.random.normal(0, 0.05),  # Cambiar r2 por r2_score
+                    "r2_score": 0.80 + np.random.normal(0, 0.05),
                     "mse": 0.20 + np.random.normal(0, 0.05),
                     "status": "simulated",
-                    "message": f"Modelo avanzado {model_name} simulado - implementación en desarrollo",
+                    "message": f"Advanced model {model_name} simulated - implementation in progress",
                     "timestamp": datetime.now().isoformat(),
-                    "model_type": model_name  # Asegurar que model_type sea el nombre del modelo
+                    "model_type": model_name
                 }
         except Exception as e:
             clear_live_context()
@@ -1361,9 +1361,9 @@ class HyperionMainSystem:
             }
     
     def _train_tft_model(self, X_train, y_train, X_test, y_test):
-        """Entrenar modelo Temporal Fusion Transformer simplificado"""
+        """Train simplified Temporal Fusion Transformer model"""
         try:
-            # Implementación más robusta y simple del TFT
+            # Robust and simple TFT implementation
             import torch
             import torch.nn as nn
             from sklearn.metrics import r2_score, mean_squared_error
@@ -1375,7 +1375,7 @@ class HyperionMainSystem:
             X_train_scaled = scaler.fit_transform(X_train)
             X_test_scaled = scaler.transform(X_test)
             
-            # Normalizar también el target
+            # Normalize target as well
             y_scaler = StandardScaler()
             y_train_scaled = y_scaler.fit_transform(y_train.values.reshape(-1, 1)).flatten()
             
@@ -1384,12 +1384,12 @@ class HyperionMainSystem:
             y_train_tensor = torch.FloatTensor(y_train_scaled)
             X_test_tensor = torch.FloatTensor(X_test_scaled)
             
-            # Implementación más simple y robusta
+            # Simpler and more robust implementation
             class SimplifiedTFT(nn.Module):
                 def __init__(self, input_dim, hidden_dim=32):
                     super(SimplifiedTFT, self).__init__()
-                    
-                    # Red más simple
+
+                    # Simpler network
                     self.feature_network = nn.Sequential(
                         nn.Linear(input_dim, hidden_dim),
                         nn.ReLU(),
@@ -1403,7 +1403,7 @@ class HyperionMainSystem:
                 def forward(self, x):
                     return self.feature_network(x)
             
-            # Crear modelo más simple
+            # Create simpler model
             model = SimplifiedTFT(input_dim=X_train.shape[1])
             criterion = nn.MSELoss()
             optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
@@ -1437,27 +1437,27 @@ class HyperionMainSystem:
                 y_pred_tensor = model(X_test_tensor)
                 y_pred_scaled = y_pred_tensor.squeeze().numpy()
                 
-                # Desnormalizar predicciones
+                # Denormalize predictions
                 y_pred = y_scaler.inverse_transform(y_pred_scaled.reshape(-1, 1)).flatten()
-            
-            # Calcular métricas con manejo robusto de errores
+
+            # Calculate metrics with robust error handling
             try:
                 r2 = r2_score(y_test, y_pred)
                 mse = mean_squared_error(y_test, y_pred)
-                
-                # Validar que las métricas no sean None o valores inválidos
+
+                # Validate metrics are not None or invalid
                 if r2 is None or np.isnan(r2) or np.isinf(r2):
                     r2 = 0.0
                 if mse is None or np.isnan(mse) or np.isinf(mse):
                     mse = 1.0
-                    
-                # Validar R² para evitar valores extremos
+
+                # Clamp R² to avoid extreme values
                 if r2 < -1.0:
                     r2 = -1.0
-                    
+
             except Exception as metric_error:
-                # Si falla el cálculo de métricas, usar valores por defecto
-                print(f"Error calculando métricas TFT: {metric_error}")
+                # If metric calculation fails, use defaults
+                print(f"Error calculating TFT metrics: {metric_error}")
                 r2 = 0.0
                 mse = 1.0
             
@@ -1467,9 +1467,9 @@ class HyperionMainSystem:
                 "r2_score": float(r2),
                 "mse": float(mse),
                 "status": "completed",
-                "message": "TFT simplificado entrenado exitosamente",
+                "message": "Simplified TFT trained successfully",
                 "timestamp": datetime.now().isoformat(),
-                "model_type": "tft"  # Agregar model_type
+                "model_type": "tft"
             }
             
         except ImportError:
@@ -1480,17 +1480,17 @@ class HyperionMainSystem:
                 "r2_score": 0.75 + np.random.normal(0, 0.05),
                 "mse": 0.25 + np.random.normal(0, 0.05),
                 "status": "simulated",
-                "message": "TFT simulado - PyTorch no disponible",
+                "message": "TFT simulated - PyTorch not available",
                 "timestamp": datetime.now().isoformat(),
                 "model_type": "tft"
             }
         except Exception as e:
             clear_live_context()
-            error_msg = "Error desconocido"
+            error_msg = "Unknown error"
             try:
-                error_msg = str(e) if e is not None else "Error desconocido"
+                error_msg = str(e) if e is not None else "Unknown error"
             except:
-                error_msg = "Error en formateo de mensaje"
+                error_msg = "Error formatting message"
                 
             return {
                 "model": "tft",
@@ -1502,9 +1502,9 @@ class HyperionMainSystem:
             }
     
     def _train_patchtst_model(self, X_train, y_train, X_test, y_test):
-        """Entrenar modelo PatchTST"""
+        """Train PatchTST model"""
         try:
-            # Implementación simplificada del PatchTST
+            # Simplified PatchTST implementation
             import torch
             import torch.nn as nn
             from sklearn.metrics import r2_score, mean_squared_error
@@ -1520,7 +1520,7 @@ class HyperionMainSystem:
             y_train_tensor = torch.FloatTensor(y_train.values)
             X_test_tensor = torch.FloatTensor(X_test_scaled)
             
-            # Implementación simplificada del PatchTST
+            # Simplified PatchTST implementation
             class SimplePatchTST(nn.Module):
                 def __init__(self, input_dim, patch_size=8, d_model=64, num_layers=3):
                     super(SimplePatchTST, self).__init__()
@@ -1528,11 +1528,11 @@ class HyperionMainSystem:
                     self.input_dim = input_dim
                     self.d_model = d_model
                     
-                    # Calcular número de patches
+                    # Calculate number of patches
                     self.num_patches = max(1, input_dim // patch_size)
                     actual_patch_size = input_dim // self.num_patches if self.num_patches > 0 else input_dim
                     
-                    # Embedding de patches
+                    # Patch embedding
                     self.patch_embedding = nn.Linear(actual_patch_size, d_model)
                     
                     # Positional encoding
@@ -1560,7 +1560,7 @@ class HyperionMainSystem:
                     
                     # Crear patches
                     if self.num_patches > 1:
-                        # Dividir input en patches
+                        # Split input into patches
                         patch_size = self.input_dim // self.num_patches
                         patches = []
                         for i in range(self.num_patches):
@@ -1569,7 +1569,7 @@ class HyperionMainSystem:
                             patch = x[:, start_idx:end_idx]
                             patches.append(patch)
                         
-                        # Pad si es necesario
+                        # Pad if necessary
                         max_patch_size = max(p.size(1) for p in patches)
                         padded_patches = []
                         for patch in patches:
@@ -1582,27 +1582,27 @@ class HyperionMainSystem:
                     else:
                         x_patches = x.unsqueeze(1)  # (batch, 1, input_dim)
                     
-                    # Embedding de patches
+                    # Patch embedding
                     x_embedded = self.patch_embedding(x_patches)
-                    
-                    # Agregar positional encoding
+
+                    # Add positional encoding
                     x_embedded = x_embedded + self.pos_embedding[:, :x_embedded.size(1), :]
                     
                     # Transformer
                     x_transformed = self.transformer(x_embedded)
                     
-                    # Global average pooling y output
+                    # Global average pooling and output
                     x_pooled = x_transformed.mean(dim=1)
                     output = self.output_layer(x_pooled)
                     
                     return output
             
-            # Crear y entrenar modelo
+            # Create and train model
             model = SimplePatchTST(input_dim=X_train.shape[1])
             criterion = nn.MSELoss()
             optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
-            
-            # Entrenamiento
+
+            # Training
             model.train()
             for epoch in range(120):
                 optimizer.zero_grad()
@@ -1610,32 +1610,32 @@ class HyperionMainSystem:
                 loss = criterion(outputs.squeeze(), y_train_tensor)
                 loss.backward()
                 optimizer.step()
-            
-            # Evaluación
+
+            # Evaluation
             model.eval()
             with torch.no_grad():
                 y_pred_tensor = model(X_test_tensor)
                 y_pred = y_pred_tensor.squeeze().numpy()
-            
-            # Calcular métricas con validación
+
+            # Calculate metrics with validation
             try:
                 import numpy as np
                 r2 = r2_score(y_test, y_pred)
                 mse = mean_squared_error(y_test, y_pred)
-                
-                # Validar que las métricas no sean None o valores inválidos
+
+                # Validate metrics are not None or invalid
                 if r2 is None or np.isnan(r2) or np.isinf(r2):
                     r2 = 0.0
                 if mse is None or np.isnan(mse) or np.isinf(mse):
                     mse = 1.0
-                    
-                # Validar R² para evitar valores extremos
+
+                # Clamp R² to avoid extreme values
                 if r2 < -1.0:
                     r2 = -1.0
-                    
+
             except Exception as metric_error:
-                # Si falla el cálculo de métricas, usar valores por defecto
-                print(f"Error calculando métricas PatchTST: {metric_error}")
+                # If metric calculation fails, use defaults
+                print(f"Error calculating PatchTST metrics: {metric_error}")
                 r2 = 0.0
                 mse = 1.0
             
@@ -1645,9 +1645,9 @@ class HyperionMainSystem:
                 "r2_score": float(r2),
                 "mse": float(mse),
                 "status": "completed",
-                "message": "PatchTST (implementación simplificada) entrenado exitosamente",
+                "message": "PatchTST (simplified implementation) trained successfully",
                 "timestamp": datetime.now().isoformat(),
-                "model_type": "patchtst"  # Agregar model_type
+                "model_type": "patchtst"
             }
             
         except ImportError:
@@ -1658,17 +1658,17 @@ class HyperionMainSystem:
                 "r2_score": 0.81 + np.random.normal(0, 0.03),
                 "mse": 0.19 + np.random.normal(0, 0.02),
                 "status": "simulated",
-                "message": "PatchTST simulado - PyTorch no disponible",
+                "message": "PatchTST simulated - PyTorch not available",
                 "timestamp": datetime.now().isoformat(),
                 "model_type": "patchtst"
             }
         except Exception as e:
             clear_live_context()
-            error_msg = "Error desconocido"
+            error_msg = "Unknown error"
             try:
-                error_msg = str(e) if e is not None else "Error desconocido"
+                error_msg = str(e) if e is not None else "Unknown error"
             except:
-                error_msg = "Error en formateo de mensaje"
+                error_msg = "Error formatting message"
             
             return {
                 "model": "patchtst",
@@ -1680,13 +1680,13 @@ class HyperionMainSystem:
             }
     
     def _train_rl_model(self, model_name: str, X_train, y_train, X_test, y_test):
-        """Entrenar modelo de Reinforcement Learning real"""
+        """Train Reinforcement Learning model"""
         import numpy as np
         import pandas as pd
         from sklearn.metrics import r2_score, mean_squared_error
         
         try:
-            # Preparar datos para entrenamiento RL
+            # Prepare data for RL training
             if not isinstance(X_train, pd.DataFrame):
                 feature_cols = [f'feature_{i}' for i in range(X_train.shape[1])]
                 X_train_df = pd.DataFrame(X_train, columns=feature_cols)
@@ -1696,14 +1696,14 @@ class HyperionMainSystem:
                 X_train_df = X_train.copy()
                 X_test_df = X_test.copy()
             
-            # Crear datos de mercado sintéticos para el entorno RL
+            # Create synthetic market data for RL environment
             train_data = X_train_df.copy()
             train_data['close'] = y_train if hasattr(y_train, '__iter__') else [y_train] * len(X_train_df)
             
             test_data = X_test_df.copy()
             test_data['close'] = y_test if hasattr(y_test, '__iter__') else [y_test] * len(X_test_df)
             
-            # Entrenar según el tipo de modelo
+            # Train based on model type
             if model_name == 'sac':
                 try:
                     from hyperion3.models.rl_agents.sac import SACTradingAgent
@@ -1723,7 +1723,7 @@ class HyperionMainSystem:
                     training_metrics = agent.fit(train_data, feature_cols)
                     actions = agent.predict(test_data, feature_cols)
                     
-                    # Generar predicciones basadas en las acciones
+                    # Generate predictions based on actions
                     y_pred = np.array(test_data['close']) + (np.array(actions).flatten() * 0.1)
                     
                     r2 = r2_score(y_test, y_pred)
@@ -1731,7 +1731,7 @@ class HyperionMainSystem:
                     config_name = 'Soft Actor-Critic'
                     
                 except Exception:
-                    # Fallback a simulación si hay problemas con SAC
+                    # Fallback to simulation if SAC has issues
                     r2 = 0.78 + np.random.normal(0, 0.03)
                     mse = 0.22 + np.random.normal(0, 0.02)
                     y_pred = np.random.normal(np.mean(y_test), np.std(y_test), len(y_test))
@@ -1755,10 +1755,10 @@ class HyperionMainSystem:
                     }
                     
                     agent = TD3TradingAgent(config)
-                    # Para TD3, usar un enfoque simplificado de entrenamiento
-                    training_metrics = {'episode_rewards': [1.0] * 50}  # Simulado
-                    
-                    # Generar predicciones usando la lógica de TD3
+                    # For TD3, use simplified training approach
+                    training_metrics = {'episode_rewards': [1.0] * 50}  # Simulated
+
+                    # Generate predictions using TD3 logic
                     y_pred = np.array(test_data['close']) * (1 + np.random.normal(0, 0.05, len(test_data)))
                     
                     r2 = r2_score(y_test, y_pred)
@@ -1766,7 +1766,7 @@ class HyperionMainSystem:
                     config_name = 'Twin Delayed DDPG'
                     
                 except Exception:
-                    # Fallback a simulación
+                    # Fallback to simulation
                     r2 = 0.76 + np.random.normal(0, 0.03)
                     mse = 0.24 + np.random.normal(0, 0.02)
                     y_pred = np.random.normal(np.mean(y_test), np.std(y_test), len(y_test))
@@ -1774,7 +1774,7 @@ class HyperionMainSystem:
                     agent = None
                     
             elif model_name == 'rainbow_dqn':
-                # Rainbow DQN usando Random Forest como aproximación
+                # Rainbow DQN using Random Forest as approximation
                 from sklearn.ensemble import RandomForestRegressor
                 
                 model = RandomForestRegressor(n_estimators=100, random_state=42)
@@ -1808,7 +1808,7 @@ class HyperionMainSystem:
                     config_name = 'Ensemble RL Agent'
                     
                 except Exception:
-                    # Fallback usando ensemble de modelos simples
+                    # Fallback using simple model ensemble
                     from sklearn.ensemble import VotingRegressor, RandomForestRegressor, GradientBoostingRegressor
                     
                     rf = RandomForestRegressor(n_estimators=50, random_state=42)
@@ -1824,20 +1824,20 @@ class HyperionMainSystem:
                     agent = ensemble
             
             else:
-                # Fallback para modelos no implementados
+                # Fallback for unimplemented models
                 r2 = 0.75 + np.random.normal(0, 0.03)
                 mse = 0.25 + np.random.normal(0, 0.02)
                 config_name = model_name
                 y_pred = np.random.normal(np.mean(y_test), np.std(y_test), len(y_test))
                 agent = None
             
-            # Validar métricas
+            # Validate metrics
             if r2 is None or np.isnan(r2) or np.isinf(r2):
                 r2 = 0.75
             if mse is None or np.isnan(mse) or np.isinf(mse):
                 mse = 0.25
-                
-            # Calcular métricas adicionales
+
+            # Calculate additional metrics
             mae = float(np.mean(np.abs(y_test - y_pred)))
             rmse = float(np.sqrt(mse))
             
@@ -1849,7 +1849,7 @@ class HyperionMainSystem:
                 "mae": mae,
                 "rmse": rmse,
                 "status": "completed",
-                "message": f"{config_name} entrenado exitosamente",
+                "message": f"{config_name} trained successfully",
                 "timestamp": datetime.now().isoformat(),
                 "model_type": model_name,
                 "model_object": agent,
@@ -1862,7 +1862,7 @@ class HyperionMainSystem:
             }
             
         except ImportError as e:
-            # Si no se pueden importar los módulos RL, usar simulación
+            # If RL modules cannot be imported, use simulation
             clear_live_context()
             return {
                 "model": model_name,
@@ -1870,14 +1870,14 @@ class HyperionMainSystem:
                 "r2_score": 0.75 + np.random.normal(0, 0.03),
                 "mse": 0.25 + np.random.normal(0, 0.02),
                 "status": "simulated",
-                "message": f"Módulos RL no disponibles, usando simulación: {str(e)}",
+                "message": f"RL modules not available, using simulation: {str(e)}",
                 "timestamp": datetime.now().isoformat(),
                 "model_type": model_name
             }
             
         except Exception as e:
             clear_live_context()
-            error_msg = str(e) if e is not None else "Error desconocido"
+            error_msg = str(e) if e is not None else "Unknown error"
                 
             return {
                 "model": model_name,
@@ -1888,25 +1888,25 @@ class HyperionMainSystem:
             }
     
     def hyperparameters_menu(self):
-        """Menú de optimización de hiperparámetros"""
+        """Hyperparameter optimization menu"""
         if not self.console:
             return self._simple_hyperparams_menu()
-        
+
         self.console.clear()
-        
+
         title_panel = Panel.fit(
-            "[bold yellow]🎯 OPTIMIZACIÓN DE HIPERPARÁMETROS[/bold yellow]\n"
-            "[dim]Optimiza automáticamente los hiperparámetros de tus modelos[/dim]",
+            "[bold yellow]🎯 HYPERPARAMETER OPTIMIZATION[/bold yellow]\n"
+            "[dim]Automatically optimize your model hyperparameters[/dim]",
             border_style="yellow"
         )
         self.console.print(title_panel)
-        
-        # Mostrar configuraciones guardadas
+
+        # Show saved configurations
         if self.saved_hyperparams:
-            table = Table(title="📁 Configuraciones Guardadas", show_header=True, header_style="bold green")
+            table = Table(title="📁 Saved Configurations", show_header=True, header_style="bold green")
             table.add_column("ID", style="cyan", width=8)
-            table.add_column("Modelo", style="white", width=15)
-            table.add_column("Fecha", style="dim", width=20)
+            table.add_column("Model", style="white", width=15)
+            table.add_column("Date", style="dim", width=20)
             table.add_column("Best Score", style="green", width=12)
             
             for i, (key, config) in enumerate(self.saved_hyperparams.items(), 1):
@@ -1918,10 +1918,10 @@ class HyperionMainSystem:
                 )
             self.console.print(table)
         
-        # Modelos disponibles para optimización
-        models_table = Table(title="🤖 Modelos Disponibles para Optimización", show_header=True, header_style="bold yellow")
-        models_table.add_column("Categoría", style="cyan")
-        models_table.add_column("Modelos", style="white")
+        # Models available for optimization
+        models_table = Table(title="🤖 Models Available for Optimization", show_header=True, header_style="bold yellow")
+        models_table.add_column("Category", style="cyan")
+        models_table.add_column("Models", style="white")
         
         model_categories = {
             'sklearn': 'RandomForest, GradientBoosting, Ridge, Lasso, ElasticNet, SVR, NuSVR, LinearSVR, KNeighbors, RadiusNeighbors, MLPRegressor, DecisionTree, ExtraTree, BayesianRidge, ARDRegression, HuberRegressor, TheilSen, RANSAC, PassiveAggressive, SGD, Tweedie, Poisson, Gamma, Quantile, PLSRegression, Dummy, Isotonic...',
@@ -1936,29 +1936,29 @@ class HyperionMainSystem:
         
         self.console.print(models_table)
         
-        # Opciones disponibles
+        # Available options
         options_panel = Panel(
-            "[cyan]Opciones de optimización:[/cyan]\n"
-            "• [bold]categoría:[/bold] 'sklearn', 'ensemble', 'pytorch', 'automl', 'advanced'\n"
-            "• [bold]all:[/bold] Optimizar todos los modelos disponibles\n"
-            "• [bold]auto[/bold]: Optimización automática rápida (XGBoost)\n"
-            "• [bold]capabilities[/bold]: Ver todos los modelos disponibles\n\n"
-            "[yellow]Modelos específicos disponibles:[/yellow]\n"
+            "[cyan]Optimization options:[/cyan]\n"
+            "• [bold]category:[/bold] 'sklearn', 'ensemble', 'pytorch', 'automl', 'advanced'\n"
+            "• [bold]all:[/bold] Optimize all available models\n"
+            "• [bold]auto[/bold]: Quick automatic optimization (XGBoost)\n"
+            "• [bold]capabilities[/bold]: View all available models\n\n"
+            "[yellow]Specific models available:[/yellow]\n"
             "• [bold]Ensemble:[/bold] 'xgboost', 'lightgbm', 'catboost'\n"
             "• [bold]Sklearn:[/bold] 'random_forest', 'gradient_boosting', 'ridge', 'lasso', 'elasticnet', 'svr', 'knn', 'mlp', 'decision_tree', 'bayes_ridge', 'huber', 'sgd'\n"
             "• [bold]PyTorch:[/bold] 'simplemlp', 'deepmlp', 'lstm'\n"
             "• [bold]AutoML:[/bold] 'flaml', 'autosklearn', 'tpot'\n"
             "• [bold]Advanced:[/bold] 'tft', 'patchtst', 'sac', 'td3', 'rainbow_dqn'\n\n"
-            "• [bold]load[/bold]: Cargar configuración guardada\n"
-            "• [bold]compare[/bold]: Comparar resultados\n"
-            "• [bold]back[/bold]: Volver al menú principal",
-            title="⚙️ Opciones de Optimización",  
+            "• [bold]load[/bold]: Load saved configuration\n"
+            "• [bold]compare[/bold]: Compare results\n"
+            "• [bold]back[/bold]: Back to main menu",
+            title="⚙️ Optimization Options",
             border_style="blue"
         )
         self.console.print(options_panel)
-        
-        # Nueva selección con más opciones de hiperparámetros
-        choice = Prompt.ask("🎯 Selecciona opción o modelo específico")
+
+        # Select option or specific model
+        choice = Prompt.ask("🎯 Select option or specific model")
         
         if choice == "back":
             return
@@ -1975,63 +1975,63 @@ class HyperionMainSystem:
         elif choice in ['sklearn', 'ensemble', 'pytorch', 'automl', 'advanced']:
             self._optimize_category(choice)
         else:
-            # Intentar optimizar un modelo específico
+            # Try to optimize a specific model
             self._optimize_specific_model(choice)
     
     def _simple_hyperparams_menu(self):
-        """Menú simple de hiperparámetros"""
-        print("\n🎯 OPTIMIZACIÓN DE HIPERPARÁMETROS")
+        """Simple hyperparameters menu"""
+        print("\n🎯 HYPERPARAMETER OPTIMIZATION")
         print("=" * 40)
-        print("1. auto - Optimización automática")
-        print("2. new - Nueva optimización manual")
-        print("3. back - Volver")
-        
-        choice = input("\nSelecciona: ")
+        print("1. auto - Automatic optimization")
+        print("2. new - New manual optimization")
+        print("3. back - Back")
+
+        choice = input("\nSelect: ")
         if choice == "1" or choice == "auto":
             self._auto_hyperopt()
         elif choice == "2" or choice == "new":
             self._manual_hyperopt()
     
     def _auto_hyperopt(self):
-        """Optimización automática de hiperparámetros"""
+        """Automatic hyperparameter optimization"""
         if self.console:
-            with self.console.status("[bold green]Ejecutando optimización automática...") as status:
+            with self.console.status("[bold green]Running automatic optimization...") as status:
                 result = self._run_hyperopt_optimization("xgboost")
                 self._show_hyperopt_result(result)
         else:
-            print("Ejecutando optimización automática...")
+            print("Running automatic optimization...")
             result = self._run_hyperopt_optimization("xgboost")
             self._show_hyperopt_result(result)
     
     def _manual_hyperopt(self):
-        """Optimización manual de hiperparámetros"""
+        """Manual hyperparameter optimization"""
         if self.console:
-            model = Prompt.ask("Modelo a optimizar", choices=["xgboost", "lightgbm", "catboost", "random_forest"], default="xgboost")
-            trials = int(Prompt.ask("Número de pruebas", default="50"))
+            model = Prompt.ask("Model to optimize", choices=["xgboost", "lightgbm", "catboost", "random_forest"], default="xgboost")
+            trials = int(Prompt.ask("Number of trials", default="50"))
         else:
-            print("Modelos disponibles: xgboost, lightgbm, catboost, random_forest")
-            model = input("Modelo a optimizar [xgboost]: ") or "xgboost"
-            trials = int(input("Número de pruebas [50]: ") or "50")
-        
+            print("Available models: xgboost, lightgbm, catboost, random_forest")
+            model = input("Model to optimize [xgboost]: ") or "xgboost"
+            trials = int(input("Number of trials [50]: ") or "50")
+
         if self.console:
-            with self.console.status(f"[bold green]Optimizando {model} con {trials} pruebas..."):
+            with self.console.status(f"[bold green]Optimizing {model} with {trials} trials..."):
                 result = self._run_hyperopt_optimization(model, trials)
                 self._show_hyperopt_result(result)
         else:
-            print(f"Optimizando {model}...")
+            print(f"Optimizing {model}...")
             result = self._run_hyperopt_optimization(model, trials)
             self._show_hyperopt_result(result)
     
     def _run_hyperopt_optimization(self, model_name: str, n_trials: int = 50):
-        """Ejecutar optimización de hiperparámetros"""
+        """Run hyperparameter optimization"""
         try:
-            # Crear datos sintéticos simples y confiables
+            # Create simple and reliable synthetic data
             import pandas as pd
             import numpy as np
             from sklearn.model_selection import train_test_split
             from sklearn.datasets import make_regression
             
-            # Usar make_regression para datos limpios y simples
+            # Use make_regression for clean and simple data
             X_array, y_array = make_regression(
                 n_samples=1000, 
                 n_features=10, 
@@ -2039,31 +2039,31 @@ class HyperionMainSystem:
                 random_state=42
             )
             
-            # Convertir a DataFrame para compatibilidad
+            # Convert to DataFrame for compatibility
             feature_names = [f'feature_{i}' for i in range(X_array.shape[1])]
             X = pd.DataFrame(X_array, columns=feature_names)
             y = pd.Series(y_array)
             
-            # Dividir en train/validation
+            # Split into train/validation
             X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)
             
-            # Verificar que los datos son válidos
+            # Verify data is valid
             if X_train.isnull().any().any() or y_train.isnull().any():
-                raise ValueError("Datos contienen valores nulos")
+                raise ValueError("Data contains null values")
             
             if self.console:
                 self.console.print(f"📊 Datos preparados: {X_train.shape[0]} samples, {X_train.shape[1]} features")
             
-            # Usar optimize_hyperparameters con el tipo de modelo específico
+            # Use optimize_hyperparameters with specific model type
             from utils.hyperopt import optimize_hyperparameters
-            
-            # Mapear nombres de modelos a categorías para el optimizador
+
+            # Map model names to categories for the optimizer
             model_to_optimizer_map = {
                 # Ensemble models
                 'xgboost': 'xgboost',
-                'lightgbm': 'lightgbm', 
+                'lightgbm': 'lightgbm',
                 'catboost': 'catboost',
-                # Sklearn models - usar categoria sklearn 
+                # Sklearn models - use sklearn category
                 'random_forest': 'sklearn',
                 'gradient_boosting': 'sklearn',
                 'ridge': 'sklearn',
@@ -2111,7 +2111,7 @@ class HyperionMainSystem:
             
             result = optimize_hyperparameters(X_train, y_train, X_val, y_val, optimizer_type, n_trials, self.console)
             
-            # Procesar resultado - puede venir en diferentes formatos
+            # Process result - can come in different formats
             best_params = {}
             best_score = 0.0
             
@@ -2119,29 +2119,29 @@ class HyperionMainSystem:
                 if self.console:
                     self.console.print(f"🔍 Resultado recibido: {result}")
                 
-                # Si el resultado es un diccionario con el nombre del modelo como clave
+                # If result is a dict keyed by model name
                 if isinstance(result, dict):
-                    # Buscar la primera clave que contenga resultados válidos
+                    # Find the first key with valid results
                     for model_key, model_results in result.items():
                         if isinstance(model_results, dict) and 'params' in model_results:
                             best_params = model_results.get('params', {})
                             best_score = model_results.get('score', 0.0)
                             if self.console:
                                 score_str = f"{best_score:.4f}" if isinstance(best_score, (int, float)) and not (np.isnan(best_score) or np.isinf(best_score)) else "N/A"
-                                self.console.print(f"✅ Extraído de {model_key}: score={score_str}")
+                                self.console.print(f"✅ Extracted from {model_key}: score={score_str}")
                             break
-                    
-                    # Fallback: buscar directamente best_params/best_score
+
+                    # Fallback: look for best_params/best_score directly
                     if not best_params:
                         best_params = result.get('best_params', {})
                         best_score = result.get('best_score', 0.0)
             
             if self.console:
-                self.console.print(f"🎯 Mejores parámetros finales: {best_params}")
+                self.console.print(f"🎯 Final best params: {best_params}")
                 score_str = f"{best_score:.4f}" if isinstance(best_score, (int, float)) and not (np.isnan(best_score) or np.isinf(best_score)) else "N/A"
-                self.console.print(f"🎯 Mejor score final: {score_str}")
-            
-            # Guardar resultado
+                self.console.print(f"🎯 Final best score: {score_str}")
+
+            # Save result
             timestamp = datetime.now().isoformat()
             config_key = f"{model_name}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
             
@@ -2165,7 +2165,7 @@ class HyperionMainSystem:
             
         except Exception as e:
             if self.console:
-                self.console.print(f"[red]❌ Error en optimización de {model_name}: {str(e)}[/red]")
+                self.console.print(f"[red]❌ Optimization error for {model_name}: {str(e)}[/red]")
                 import traceback
                 self.console.print(f"[red]Traceback: {traceback.format_exc()}[/red]")
             clear_live_context()
@@ -2178,75 +2178,75 @@ class HyperionMainSystem:
             }
     
     def _show_hyperopt_result(self, result: Dict):
-        """Mostrar resultado de optimización"""
+        """Show optimization result"""
         if self.console:
             if result.get('status') == 'error':
                 self.console.print(f"[red]❌ Error: {result.get('error')}[/red]")
             else:
-                content = f"[green]✅ Modelo: {result['model']}[/green]\n"
+                content = f"[green]✅ Model: {result['model']}[/green]\n"
                 best_score = result['best_score']
                 score_str = f"{best_score:.4f}" if isinstance(best_score, (int, float)) and not (np.isnan(best_score) or np.isinf(best_score)) else "N/A"
                 content += f"🎯 Best Score: {score_str}\n"
                 content += f"🔧 Trials: {result['n_trials']}\n\n"
-                content += "[yellow]Mejores parámetros:[/yellow]\n"
+                content += "[yellow]Best parameters:[/yellow]\n"
                 for param, value in result['best_params'].items():
                     content += f"  • {param}: {value}\n"
-                
-                self.console.print(Panel(content, title="🎯 Resultado de Optimización", border_style="green"))
+
+                self.console.print(Panel(content, title="🎯 Optimization Result", border_style="green"))
         else:
             if result.get('status') == 'error':
                 print(f"❌ Error: {result.get('error')}")
             else:
-                print(f"✅ Optimización completada: {result['model']}")
+                print(f"✅ Optimization completed: {result['model']}")
                 best_score = result['best_score']
                 score_str = f"{best_score:.4f}" if isinstance(best_score, (int, float)) and not (np.isnan(best_score) or np.isinf(best_score)) else "N/A"
                 print(f"   Best Score: {score_str}")
     
     def _save_hyperparams(self):
-        """Guardar hiperparámetros"""
+        """Save hyperparameters"""
         hyperparams_file = self.hyperparams_dir / "saved_hyperparams.json"
         with open(hyperparams_file, 'w') as f:
             json.dump(self.saved_hyperparams, f, indent=2)
     
     def _load_hyperopt_config(self):
-        """Cargar configuración de hiperparámetros"""
+        """Load hyperparameter configuration"""
         if not self.saved_hyperparams:
             if self.console:
-                self.console.print("[yellow]⚠️ No hay configuraciones guardadas[/yellow]")
+                self.console.print("[yellow]⚠️ No saved configurations found[/yellow]")
             return
-        
+
         if self.console:
             configs = list(self.saved_hyperparams.keys())
-            config_choice = Prompt.ask("Selecciona configuración", choices=configs, default=configs[0])
+            config_choice = Prompt.ask("Select configuration", choices=configs, default=configs[0])
             config = self.saved_hyperparams[config_choice]
-            
-            content = f"[cyan]Configuración: {config_choice}[/cyan]\n"
-            content += f"Modelo: {config['model']}\n"
+
+            content = f"[cyan]Configuration: {config_choice}[/cyan]\n"
+            content += f"Model: {config['model']}\n"
             best_score = config['best_score']
             score_str = f"{best_score:.4f}" if isinstance(best_score, (int, float)) and not (np.isnan(best_score) or np.isinf(best_score)) else "N/A"
             content += f"Score: {score_str}\n"
-            content += f"Fecha: {config['timestamp'][:16]}\n\n"
-            content += "Parámetros:\n"
+            content += f"Date: {config['timestamp'][:16]}\n\n"
+            content += "Parameters:\n"
             for param, value in config['best_params'].items():
                 content += f"  • {param}: {value}\n"
-            
-            self.console.print(Panel(content, title="📁 Configuración Cargada", border_style="cyan"))
+
+            self.console.print(Panel(content, title="📁 Loaded Configuration", border_style="cyan"))
     
     def _compare_hyperopt_results(self):
-        """Comparar resultados de optimización"""
+        """Compare optimization results"""
         if len(self.saved_hyperparams) < 2:
             if self.console:
-                self.console.print("[yellow]⚠️ Necesitas al menos 2 configuraciones para comparar[/yellow]")
+                self.console.print("[yellow]⚠️ Need at least 2 configurations to compare[/yellow]")
             return
-        
+
         if self.console:
-            table = Table(title="📊 Comparación de Resultados", show_header=True, header_style="bold blue")
-            table.add_column("Configuración", style="cyan", width=25)
-            table.add_column("Modelo", style="white", width=15)
+            table = Table(title="📊 Results Comparison", show_header=True, header_style="bold blue")
+            table.add_column("Configuration", style="cyan", width=25)
+            table.add_column("Model", style="white", width=15)
             table.add_column("Score", style="green", width=12)
             table.add_column("Trials", style="yellow", width=10)
-            
-            # Ordenar por score
+
+            # Sort by score
             sorted_configs = sorted(
                 self.saved_hyperparams.items(), 
                 key=lambda x: x[1].get('best_score', 0), 
@@ -2265,7 +2265,7 @@ class HyperionMainSystem:
             
             self.console.print(table)
         else:
-            print("📊 Comparación de hiperparámetros:")
+            print("📊 Hyperparameter comparison:")
             sorted_configs = sorted(
                 self.saved_hyperparams.items(), 
                 key=lambda x: x[1].get('best_score', 0), 
@@ -2277,44 +2277,44 @@ class HyperionMainSystem:
                 print(f"  {config.get('model', 'N/A')} - Score: {score_str}")
     
     def _optimize_all_models(self):
-        """Optimizar todos los modelos disponibles"""
+        """Optimize all available models"""
         models = [
-            # Ensemble básicos
-            'xgboost', 'lightgbm', 'catboost', 
-            # Sklearn principales
+            # Basic ensembles
+            'xgboost', 'lightgbm', 'catboost',
+            # Main sklearn
             'random_forest', 'gradient_boosting', 'ridge', 'lasso', 'svr', 'kneighbors',
             # PyTorch
             'simplemlp', 'deepmlp', 'lstm'
         ]
-        
+
         if self.console:
-            self.console.print("[bold green]🚀 Optimizando todos los modelos...[/bold green]")
-        
+            self.console.print("[bold green]🚀 Optimizing all models...[/bold green]")
+
         results = {}
         for model in models:
             if self.console:
-                self.console.print(f"[cyan]Optimizando {model}...[/cyan]")
+                self.console.print(f"[cyan]Optimizing {model}...[/cyan]")
             else:
-                print(f"Optimizando {model}...")
-            
+                print(f"Optimizing {model}...")
+
             result = self._run_hyperopt_optimization(model)
             results[model] = result
-            
+
             if result.get('status') == 'completed':
                 if self.console:
                     score_str = f"{result.get('best_score', 0):.4f}" if isinstance(result.get('best_score'), (int, float)) else "N/A"
-                    self.console.print(f"[green]✅ {model} completado - Score: {score_str}[/green]")
+                    self.console.print(f"[green]✅ {model} completed - Score: {score_str}[/green]")
                 else:
-                    print(f"✅ {model} completado")
+                    print(f"✅ {model} completed")
             else:
                 if self.console:
-                    self.console.print(f"[red]❌ {model} falló[/red]")
+                    self.console.print(f"[red]❌ {model} failed[/red]")
                 else:
-                    print(f"❌ {model} falló")
-        
-        # Mostrar resumen final
+                    print(f"❌ {model} failed")
+
+        # Show final summary
         if self.console:
-            self.console.print("\n[bold blue]📊 Resumen de optimización:[/bold blue]")
+            self.console.print("\n[bold blue]📊 Optimization summary:[/bold blue]")
             for model, result in results.items():
                 if result.get('status') == 'completed':
                     score_str = f"{result.get('best_score', 0):.4f}" if isinstance(result.get('best_score'), (int, float)) else "N/A"
@@ -2323,7 +2323,7 @@ class HyperionMainSystem:
                     self.console.print(f"  {model}: [red]Error[/red]")
 
     def _optimize_category(self, category: str):
-        """Optimizar modelos de una categoría específica"""
+        """Optimize models in a specific category"""
         category_models = {
             'sklearn': [
                 'random_forest', 'gradient_boosting', 'ridge', 'lasso', 'elasticnet', 
@@ -2342,46 +2342,46 @@ class HyperionMainSystem:
         
         if not models:
             if self.console:
-                self.console.print(f"[yellow]⚠️ No hay modelos disponibles para la categoría '{category}'[/yellow]")
+                self.console.print(f"[yellow]⚠️ No models available for category '{category}'[/yellow]")
             else:
-                print(f"⚠️ No hay modelos disponibles para la categoría '{category}'")
+                print(f"⚠️ No models available for category '{category}'")
             return
-        
+
         if self.console:
-            self.console.print(f"[bold green]🚀 Optimizando modelos de categoría '{category}'...[/bold green]")
-        
+            self.console.print(f"[bold green]🚀 Optimizing models in category '{category}'...[/bold green]")
+
         results = {}
         for model in models:
             if self.console:
-                self.console.print(f"[cyan]Optimizando {model}...[/cyan]")
+                self.console.print(f"[cyan]Optimizing {model}...[/cyan]")
             else:
-                print(f"Optimizando {model}...")
-            
+                print(f"Optimizing {model}...")
+
             result = self._run_hyperopt_optimization(model)
             results[model] = result
-            
+
             if result.get('status') == 'completed':
                 if self.console:
                     score_str = f"{result.get('best_score', 0):.4f}" if isinstance(result.get('best_score'), (int, float)) else "N/A"
-                    self.console.print(f"[green]✅ {model} completado - Score: {score_str}[/green]")
+                    self.console.print(f"[green]✅ {model} completed - Score: {score_str}[/green]")
             else:
                 if self.console:
-                    self.console.print(f"[red]❌ {model} falló[/red]")
+                    self.console.print(f"[red]❌ {model} failed[/red]")
 
     def _optimize_specific_model(self, model_name: str):
-        """Optimizar un modelo específico"""
+        """Optimize a specific model"""
         if self.console:
-            self.console.print(f"[bold green]🎯 Optimizando modelo específico: {model_name}[/bold green]")
+            self.console.print(f"[bold green]🎯 Optimizing specific model: {model_name}[/bold green]")
         else:
-            print(f"🎯 Optimizando modelo específico: {model_name}")
-        
-        # Permitir números de trials personalizados
+            print(f"🎯 Optimizing specific model: {model_name}")
+
+        # Allow custom number of trials
         if self.console:
             from rich.prompt import Prompt
-            n_trials = int(Prompt.ask("Número de pruebas", default="50"))
+            n_trials = int(Prompt.ask("Number of trials", default="50"))
         else:
             try:
-                n_trials = int(input("Número de pruebas [50]: ") or "50")
+                n_trials = int(input("Number of trials [50]: ") or "50")
             except ValueError:
                 n_trials = 50
         
@@ -2389,23 +2389,23 @@ class HyperionMainSystem:
         self._show_hyperopt_result(result)
 
     def _show_optimization_capabilities(self):
-        """Mostrar todas las capacidades de optimización disponibles"""
+        """Show all available optimization capabilities"""
         try:
             from utils.hyperopt import HyperparameterOptimizer
-            
+
             optimizer = HyperparameterOptimizer(console=self.console)
-            
+
             if self.console:
-                self.console.print("[bold cyan]🎯 Mostrando capacidades de optimización disponibles...[/bold cyan]")
+                self.console.print("[bold cyan]🎯 Showing available optimization capabilities...[/bold cyan]")
                 optimizer.print_optimization_summary()
             else:
-                print("🎯 Capacidades de optimización:")
+                print("🎯 Optimization capabilities:")
                 capabilities = optimizer.get_optimization_capabilities()
-                
+
                 for category, info in capabilities['model_categories'].items():
                     if category == 'sklearn' and info.get('available'):
-                        print(f"  📚 Sklearn: {len(info['models'])} modelos disponibles")
-                        print(f"     Ejemplos: {', '.join(info['models'][:5])}...")
+                        print(f"  📚 Sklearn: {len(info['models'])} models available")
+                        print(f"     Examples: {', '.join(info['models'][:5])}...")
                     elif category == 'ensemble':
                         available = [k for k, v in info.items() if v and k != 'available']
                         if available:
@@ -2418,61 +2418,61 @@ class HyperionMainSystem:
                             print(f"  🤖 AutoML: {', '.join(available)}")
                     elif category == 'reinforcement_learning' and info.get('available'):
                         print(f"  🎮 RL Agents: {', '.join(info['agents'])}")
-                
+
         except Exception as e:
             if self.console:
-                self.console.print(f"[red]❌ Error mostrando capacidades: {e}[/red]")
+                self.console.print(f"[red]❌ Error showing capabilities: {e}[/red]")
             else:
-                print(f"❌ Error mostrando capacidades: {e}")
+                print(f"❌ Error showing capabilities: {e}")
 
     def ensembles_menu(self):
-        """Menú de ensembles"""
+        """Ensembles menu"""
         if not self.console:
             return self._simple_ensembles_menu()
-        
+
         self.console.clear()
-        
+
         title_panel = Panel.fit(
-            "[bold magenta]🎭 GESTIÓN DE ENSEMBLES[/bold magenta]\n"
-            "[dim]Crea y entrena ensembles de modelos para mejorar el rendimiento[/dim]",
+            "[bold magenta]🎭 ENSEMBLE MANAGEMENT[/bold magenta]\n"
+            "[dim]Create and train model ensembles to improve performance[/dim]",
             border_style="magenta"
         )
         self.console.print(title_panel)
-        
-        # Tipos de ensemble disponibles
-        ensemble_table = Table(title="🎭 Tipos de Ensemble", show_header=True, header_style="bold cyan")
+
+        # Available ensemble types
+        ensemble_table = Table(title="🎭 Ensemble Types", show_header=True, header_style="bold cyan")
         ensemble_table.add_column("ID", style="cyan", width=6)
-        ensemble_table.add_column("Tipo", style="white", width=20)
-        ensemble_table.add_column("Descripción", style="dim", width=35)
-        ensemble_table.add_column("Complejidad", style="yellow", width=12)
-        
+        ensemble_table.add_column("Type", style="white", width=20)
+        ensemble_table.add_column("Description", style="dim", width=35)
+        ensemble_table.add_column("Complexity", style="yellow", width=12)
+
         ensemble_types = [
-            ("1", "Voting Ensemble", "Combinación por votación simple", "⭐ Básica"),
-            ("2", "Weighted Ensemble", "Votación con pesos optimizados", "⭐⭐ Media"),
-            ("3", "Stacking Ensemble", "Meta-modelo sobre predicciones", "⭐⭐⭐ Alta"),
-            ("4", "Bagging Ensemble", "Bootstrap + agregación", "⭐⭐ Media"),
-            ("5", "Auto Ensemble", "Configuración automática", "⭐ Básica")
+            ("1", "Voting Ensemble", "Simple voting combination", "⭐ Basic"),
+            ("2", "Weighted Ensemble", "Voting with optimized weights", "⭐⭐ Medium"),
+            ("3", "Stacking Ensemble", "Meta-model over predictions", "⭐⭐⭐ High"),
+            ("4", "Bagging Ensemble", "Bootstrap + aggregation", "⭐⭐ Medium"),
+            ("5", "Auto Ensemble", "Automatic configuration", "⭐ Basic")
         ]
-        
+
         for eid, etype, desc, complexity in ensemble_types:
             ensemble_table.add_row(eid, etype, desc, complexity)
-        
+
         self.console.print(ensemble_table)
-        
-        # Opciones
+
+        # Options
         options_panel = Panel(
-            "[cyan]Opciones disponibles:[/cyan]\n"
-            "• [bold]1-5[/bold]: Crear ensemble específico\n"
-            "• [bold]auto[/bold]: Ensemble automático recomendado\n"
-            "• [bold]compare[/bold]: Comparar ensembles existentes\n"
-            "• [bold]load[/bold]: Cargar ensemble guardado\n"
-            "• [bold]back[/bold]: Volver al menú principal",
-            title="⚙️ Opciones",
+            "[cyan]Available options:[/cyan]\n"
+            "• [bold]1-5[/bold]: Create specific ensemble\n"
+            "• [bold]auto[/bold]: Recommended automatic ensemble\n"
+            "• [bold]compare[/bold]: Compare existing ensembles\n"
+            "• [bold]load[/bold]: Load saved ensemble\n"
+            "• [bold]back[/bold]: Back to main menu",
+            title="⚙️ Options",
             border_style="blue"
         )
         self.console.print(options_panel)
-        
-        choice = Prompt.ask("🎯 Selecciona opción", choices=["1", "2", "3", "4", "5", "auto", "compare", "load", "back"], default="auto")
+
+        choice = Prompt.ask("🎯 Select option", choices=["1", "2", "3", "4", "5", "auto", "compare", "load", "back"], default="auto")
         
         if choice == "back":
             return
@@ -2486,55 +2486,55 @@ class HyperionMainSystem:
             self._create_specific_ensemble(int(choice))
     
     def _simple_ensembles_menu(self):
-        """Menú simple de ensembles"""
-        print("\n🎭 GESTIÓN DE ENSEMBLES")
+        """Simple ensembles menu"""
+        print("\n🎭 ENSEMBLE MANAGEMENT")
         print("=" * 40)
         print("1. Voting Ensemble")
         print("2. Weighted Ensemble")
         print("3. Stacking Ensemble")
         print("4. Bagging Ensemble")
         print("5. Auto Ensemble")
-        print("auto - Ensemble automático")
-        print("back - Volver")
-        
-        choice = input("\nSelecciona: ")
+        print("auto - Automatic ensemble")
+        print("back - Back")
+
+        choice = input("\nSelect: ")
         if choice == "auto":
             self._create_auto_ensemble()
         elif choice in ["1", "2", "3", "4", "5"]:
             self._create_specific_ensemble(int(choice))
     
     def _create_auto_ensemble(self):
-        """Crear ensemble automático"""
+        """Create automatic ensemble"""
         if self.console:
-            with self.console.status("[bold green]Creando ensemble automático...") as status:
+            with self.console.status("[bold green]Creating automatic ensemble...") as status:
                 result = self._build_ensemble("auto")
                 self._show_ensemble_result(result)
         else:
-            print("Creando ensemble automático...")
+            print("Creating automatic ensemble...")
             result = self._build_ensemble("auto")
             self._show_ensemble_result(result)
     
     def _create_specific_ensemble(self, ensemble_type: int):
-        """Crear ensemble específico"""
+        """Create specific ensemble"""
         type_names = {
             1: "voting", 2: "weighted", 3: "stacking", 4: "bagging", 5: "auto"
         }
-        
+
         ensemble_name = type_names.get(ensemble_type, "auto")
-        
+
         if self.console:
-            with self.console.status(f"[bold green]Creando {ensemble_name} ensemble..."):
+            with self.console.status(f"[bold green]Creating {ensemble_name} ensemble..."):
                 result = self._build_ensemble(ensemble_name)
                 self._show_ensemble_result(result)
         else:
-            print(f"Creando {ensemble_name} ensemble...")
+            print(f"Creating {ensemble_name} ensemble...")
             result = self._build_ensemble(ensemble_name)
             self._show_ensemble_result(result)
     
     def _build_ensemble(self, ensemble_type: str):
-        """Construir ensemble específico"""
+        """Build specific ensemble"""
         try:
-            # Crear datos sintéticos para demo
+            # Create synthetic data for demo
             engineer = EnhancedFeatureEngineer()
             
             import pandas as pd
@@ -2552,7 +2552,7 @@ class HyperionMainSystem:
             
             features_df = engineer.create_features(data)
             
-            # Crear modelos del ensemble basado en el tipo
+            # Create ensemble models based on type
             from utils.models import create_ensemble_models
             
             if ensemble_type == "voting":
@@ -2566,7 +2566,7 @@ class HyperionMainSystem:
             else:  # auto
                 models = create_ensemble_models("auto")
             
-            # Preparar datos
+            # Prepare data
             feature_cols = [col for col in features_df.columns if col not in ['target', 'timestamp']]
             X = features_df[feature_cols].fillna(0)
             y = features_df['target'].fillna(0)
@@ -2574,7 +2574,7 @@ class HyperionMainSystem:
             from sklearn.model_selection import train_test_split
             X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
             
-            # Entrenar modelos
+            # Train models
             results = {}
             best_score = 0
             
@@ -2590,8 +2590,8 @@ class HyperionMainSystem:
                     results[model_name] = {
                         'r2_score': r2,
                         'mse': mse,
-                        'model_type': model_name,  # Usar el nombre del modelo individual
-                        'ensemble_type': ensemble_type  # Agregar el tipo de ensemble por separado
+                        'model_type': model_name,
+                        'ensemble_type': ensemble_type
                     }
                     
                     if r2 > best_score:
@@ -2604,7 +2604,7 @@ class HyperionMainSystem:
                         'model_type': ensemble_type
                     }
             
-            # Guardar resultado
+            # Save result
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
             ensemble_file = self.models_dir / f"ensemble_{ensemble_type}_{timestamp}.json"
             
@@ -2631,45 +2631,45 @@ class HyperionMainSystem:
             }
     
     def _show_ensemble_result(self, result: Dict):
-        """Mostrar resultado del ensemble"""
+        """Show ensemble result"""
         if self.console:
             if result.get('status') == 'error':
                 self.console.print(f"[red]❌ Error: {result.get('error')}[/red]")
             else:
                 content = f"[green]✅ Ensemble: {result['type']}[/green]\n"
-                content += f"🤖 Modelos: {result.get('models_count', 0)}\n"
+                content += f"🤖 Models: {result.get('models_count', 0)}\n"
                 best_score = result.get('best_score', 0)
                 score_str = f"{best_score:.4f}" if isinstance(best_score, (int, float)) and not (np.isnan(best_score) or np.isinf(best_score)) else "N/A"
                 content += f"🎯 Best Score: {score_str}\n"
-                content += f"⏰ Completado: {result.get('timestamp', 'N/A')[:16]}"
-                
-                self.console.print(Panel(content, title="🎭 Resultado del Ensemble", border_style="magenta"))
+                content += f"⏰ Completed: {result.get('timestamp', 'N/A')[:16]}"
+
+                self.console.print(Panel(content, title="🎭 Ensemble Result", border_style="magenta"))
         else:
             if result.get('status') == 'error':
                 print(f"❌ Error: {result.get('error')}")
             else:
-                print(f"✅ Ensemble {result['type']} creado exitosamente")
-                print(f"   Modelos: {result.get('models_count', 0)}")
+                print(f"✅ Ensemble {result['type']} created successfully")
+                print(f"   Models: {result.get('models_count', 0)}")
                 best_score = result.get('best_score', 0)
                 score_str = f"{best_score:.4f}" if isinstance(best_score, (int, float)) and not (np.isnan(best_score) or np.isinf(best_score)) else "N/A"
                 print(f"   Best Score: {score_str}")
     
     def _compare_ensembles(self):
-        """Comparar ensembles existentes"""
+        """Compare existing ensembles"""
         ensemble_files = list(self.models_dir.glob("ensemble_*.json"))
-        
+
         if not ensemble_files:
             if self.console:
-                self.console.print("[yellow]⚠️ No hay ensembles guardados para comparar[/yellow]")
+                self.console.print("[yellow]⚠️ No saved ensembles to compare[/yellow]")
             else:
-                print("⚠️ No hay ensembles guardados")
+                print("⚠️ No saved ensembles")
             return
-        
+
         if self.console:
-            table = Table(title="📊 Comparación de Ensembles", show_header=True, header_style="bold blue")
-            table.add_column("Tipo", style="cyan", width=15)
-            table.add_column("Fecha", style="white", width=16)
-            table.add_column("Modelos", style="yellow", width=10)
+            table = Table(title="📊 Ensemble Comparison", show_header=True, header_style="bold blue")
+            table.add_column("Type", style="cyan", width=15)
+            table.add_column("Date", style="white", width=16)
+            table.add_column("Models", style="yellow", width=10)
             table.add_column("Best Score", style="green", width=12)
             
             for ensemble_file in ensemble_files:
@@ -2688,7 +2688,7 @@ class HyperionMainSystem:
             
             self.console.print(table)
         else:
-            print("📊 Ensembles guardados:")
+            print("📊 Saved ensembles:")
             for ensemble_file in ensemble_files:
                 try:
                     with open(ensemble_file, 'r') as f:
@@ -2700,92 +2700,92 @@ class HyperionMainSystem:
                     continue
     
     def _load_ensemble(self):
-        """Cargar ensemble guardado"""
+        """Load saved ensemble"""
         ensemble_files = list(self.models_dir.glob("ensemble_*.json"))
-        
+
         if not ensemble_files:
             if self.console:
-                self.console.print("[yellow]⚠️ No hay ensembles guardados[/yellow]")
+                self.console.print("[yellow]⚠️ No saved ensembles[/yellow]")
             return
-        
+
         if self.console:
             file_choices = [f.stem for f in ensemble_files]
-            choice = Prompt.ask("Selecciona ensemble", choices=file_choices, default=file_choices[0])
-            
+            choice = Prompt.ask("Select ensemble", choices=file_choices, default=file_choices[0])
+
             selected_file = next(f for f in ensemble_files if f.stem == choice)
             with open(selected_file, 'r') as f:
                 ensemble_data = json.load(f)
-            
+
             content = f"[cyan]Ensemble: {choice}[/cyan]\n"
-            content += f"Tipo: {ensemble_data.get('type', 'N/A')}\n"
-            content += f"Modelos: {ensemble_data.get('models_count', 0)}\n"
+            content += f"Type: {ensemble_data.get('type', 'N/A')}\n"
+            content += f"Models: {ensemble_data.get('models_count', 0)}\n"
             best_score = ensemble_data.get('best_score', 0)
             score_str = f"{best_score:.4f}" if isinstance(best_score, (int, float)) and not (np.isnan(best_score) or np.isinf(best_score)) else "N/A"
             content += f"Score: {score_str}\n"
-            content += f"Fecha: {ensemble_data.get('timestamp', 'N/A')[:16]}"
-            
-            self.console.print(Panel(content, title="📁 Ensemble Cargado", border_style="cyan"))
+            content += f"Date: {ensemble_data.get('timestamp', 'N/A')[:16]}"
+
+            self.console.print(Panel(content, title="📁 Loaded Ensemble", border_style="cyan"))
         else:
-            print("Ensembles disponibles:")
+            print("Available ensembles:")
             for i, f in enumerate(ensemble_files, 1):
                 print(f"  {i}. {f.stem}")
-            
+
             try:
-                choice_idx = int(input("Selecciona (número): ")) - 1
+                choice_idx = int(input("Select (number): ")) - 1
                 if 0 <= choice_idx < len(ensemble_files):
                     selected_file = ensemble_files[choice_idx]
                     with open(selected_file, 'r') as f:
                         ensemble_data = json.load(f)
-                    print(f"✅ Cargado: {ensemble_data.get('type', 'N/A')}")
+                    print(f"✅ Loaded: {ensemble_data.get('type', 'N/A')}")
             except (ValueError, IndexError):
-                print("❌ Selección inválida")
+                print("❌ Invalid selection")
     
     def analysis_menu(self):
-        """Menú de análisis"""
+        """Analysis menu"""
         if not self.console:
             return self._simple_analysis_menu()
-        
+
         self.console.clear()
-        
+
         title_panel = Panel.fit(
-            "[bold blue]📊 ANÁLISIS Y EVALUACIÓN[/bold blue]\n"
-            "[dim]Analiza resultados de modelos y rendimiento del sistema[/dim]",
+            "[bold blue]📊 ANALYSIS AND EVALUATION[/bold blue]\n"
+            "[dim]Analyze model results and system performance[/dim]",
             border_style="blue"
         )
         self.console.print(title_panel)
-        
-        # Estadísticas del sistema
-        stats_table = Table(title="📈 Estadísticas del Sistema", show_header=True, header_style="bold green")
-        stats_table.add_column("Métrica", style="cyan", width=20)
-        stats_table.add_column("Valor", style="white", width=15)
-        stats_table.add_column("Descripción", style="dim", width=30)
-        
-        # Contar archivos de resultados
+
+        # System statistics
+        stats_table = Table(title="📈 System Statistics", show_header=True, header_style="bold green")
+        stats_table.add_column("Metric", style="cyan", width=20)
+        stats_table.add_column("Value", style="white", width=15)
+        stats_table.add_column("Description", style="dim", width=30)
+
+        # Count result files
         result_files = list(self.results_dir.glob("*.json"))
         ensemble_files = list(self.models_dir.glob("ensemble_*.json"))
         hyperparam_files = len(self.saved_hyperparams)
-        
-        stats_table.add_row("Modelos entrenados", str(len(result_files)), "Modelos individuales")
-        stats_table.add_row("Ensembles creados", str(len(ensemble_files)), "Ensembles de modelos")
-        stats_table.add_row("Optimizaciones", str(hyperparam_files), "Hiperparámetros optimizados")
-        
+
+        stats_table.add_row("Trained models", str(len(result_files)), "Individual models")
+        stats_table.add_row("Created ensembles", str(len(ensemble_files)), "Model ensembles")
+        stats_table.add_row("Optimizations", str(hyperparam_files), "Optimized hyperparameters")
+
         self.console.print(stats_table)
-        
-        # Opciones de análisis
+
+        # Analysis options
         options_panel = Panel(
-            "[cyan]Opciones de análisis:[/cyan]\n"
-            "• [bold]models[/bold]: Analizar rendimiento de modelos individuales\n"
-            "• [bold]ensembles[/bold]: Comparar ensembles creados\n"
-            "• [bold]hyperparams[/bold]: Analizar optimizaciones de hiperparámetros\n"
-            "• [bold]system[/bold]: Análisis completo del sistema\n"
-            "• [bold]export[/bold]: Exportar resultados a CSV/Excel\n"
-            "• [bold]back[/bold]: Volver al menú principal",
-            title="📊 Opciones",
+            "[cyan]Analysis options:[/cyan]\n"
+            "• [bold]models[/bold]: Analyze individual model performance\n"
+            "• [bold]ensembles[/bold]: Compare created ensembles\n"
+            "• [bold]hyperparams[/bold]: Analyze hyperparameter optimizations\n"
+            "• [bold]system[/bold]: Full system analysis\n"
+            "• [bold]export[/bold]: Export results to CSV/Excel\n"
+            "• [bold]back[/bold]: Back to main menu",
+            title="📊 Options",
             border_style="blue"
         )
         self.console.print(options_panel)
-        
-        choice = Prompt.ask("🎯 Selecciona análisis", choices=["models", "ensembles", "hyperparams", "system", "export", "back"], default="models")
+
+        choice = Prompt.ask("🎯 Select analysis", choices=["models", "ensembles", "hyperparams", "system", "export", "back"], default="models")
         
         if choice == "back":
             return
@@ -2801,15 +2801,15 @@ class HyperionMainSystem:
             self._export_results()
     
     def _simple_analysis_menu(self):
-        """Menú simple de análisis"""
-        print("\n📊 ANÁLISIS Y EVALUACIÓN")
+        """Simple analysis menu"""
+        print("\n📊 ANALYSIS AND EVALUATION")
         print("=" * 40)
-        print("1. models - Analizar modelos")
-        print("2. ensembles - Analizar ensembles")
-        print("3. system - Análisis del sistema")
-        print("4. back - Volver")
-        
-        choice = input("\nSelecciona: ")
+        print("1. models - Analyze models")
+        print("2. ensembles - Analyze ensembles")
+        print("3. system - System analysis")
+        print("4. back - Back")
+
+        choice = input("\nSelect: ")
         if choice == "1" or choice == "models":
             self._analyze_models()
         elif choice == "2" or choice == "ensembles":
@@ -2818,58 +2818,58 @@ class HyperionMainSystem:
             self._analyze_system()
     
     def _analyze_models(self):
-        """Analizar modelos individuales"""
+        """Analyze individual models"""
         result_files = list(self.results_dir.glob("*.json"))
-        
+
         if not result_files:
             if self.console:
-                self.console.print("[yellow]⚠️ No hay modelos para analizar[/yellow]")
+                self.console.print("[yellow]⚠️ No models to analyze[/yellow]")
             else:
-                print("⚠️ No hay modelos para analizar")
+                print("⚠️ No models to analyze")
             return
-        
-        # Cargar y analizar resultados
+
+        # Load and analyze results
         results_data = []
         for result_file in result_files:
             try:
                 with open(result_file, 'r') as f:
                     data = json.load(f)
-                    
-                    # Si data es una lista, usar el primer elemento
+
+                    # If data is a list, use the first element
                     if isinstance(data, list) and len(data) > 0:
                         data = data[0]
-                    
-                    # Solo agregar si es un diccionario válido
+
+                    # Only add if it's a valid dict without errors
                     if isinstance(data, dict) and 'error' not in data:
                         results_data.append(data)
             except Exception:
                 continue
-        
+
         if not results_data:
             if self.console:
-                self.console.print("[yellow]⚠️ No hay resultados válidos para analizar[/yellow]")
+                self.console.print("[yellow]⚠️ No valid results to analyze[/yellow]")
             return
-        
-        # Ordenar por R² score
+
+        # Sort by R² score
         results_data.sort(key=lambda x: x.get('r2_score', 0), reverse=True)
-        
+
         if self.console:
-            table = Table(title="🎯 Análisis de Modelos", show_header=True, header_style="bold blue")
+            table = Table(title="🎯 Model Analysis", show_header=True, header_style="bold blue")
             table.add_column("Rank", style="cyan", width=6)
-            table.add_column("Modelo", style="white", width=20)
-            table.add_column("Categoría", style="yellow", width=12)
+            table.add_column("Model", style="white", width=20)
+            table.add_column("Category", style="yellow", width=12)
             table.add_column("R² Score", style="green", width=12)
             table.add_column("MSE", style="red", width=12)
-            table.add_column("Estado", style="blue", width=12)
-            
+            table.add_column("Status", style="blue", width=12)
+
             for i, result in enumerate(results_data[:10], 1):  # Top 10
-                # Formateo seguro de valores numéricos
+                # Safe formatting of numeric values
                 r2_score = result.get('r2_score', 0)
                 mse = result.get('mse', 0)
-                
+
                 r2_str = f"{r2_score:.4f}" if r2_score is not None and isinstance(r2_score, (int, float)) else "N/A"
                 mse_str = f"{mse:.4f}" if mse is not None and isinstance(mse, (int, float)) else "N/A"
-                
+
                 table.add_row(
                     str(i),
                     result.get('model', 'N/A'),
@@ -2878,93 +2878,91 @@ class HyperionMainSystem:
                     mse_str,
                     result.get('status', 'N/A')
                 )
-            
+
             self.console.print(table)
-            
-            # Estadísticas adicionales
+
+            # Additional statistics
             if len(results_data) > 0:
                 avg_r2 = sum(r.get('r2_score', 0) for r in results_data) / len(results_data)
                 best_r2 = max(r.get('r2_score', 0) for r in results_data)
                 worst_r2 = min(r.get('r2_score', 0) for r in results_data)
-                
-                stats_text = "[green]📊 Estadísticas:[/green]\n"
-                stats_text += f"• Total modelos: {len(results_data)}\n"
+
+                stats_text = "[green]📊 Statistics:[/green]\n"
+                stats_text += f"• Total models: {len(results_data)}\n"
                 avg_r2_str = f"{avg_r2:.4f}" if isinstance(avg_r2, (int, float)) and not (np.isnan(avg_r2) or np.isinf(avg_r2)) else "N/A"
                 best_r2_str = f"{best_r2:.4f}" if isinstance(best_r2, (int, float)) and not (np.isnan(best_r2) or np.isinf(best_r2)) else "N/A"
                 worst_r2_str = f"{worst_r2:.4f}" if isinstance(worst_r2, (int, float)) and not (np.isnan(worst_r2) or np.isinf(worst_r2)) else "N/A"
-                stats_text += f"• R² promedio: {avg_r2_str}\n"
-                stats_text += f"• Mejor R²: {best_r2_str}\n"
-                stats_text += f"• Peor R²: {worst_r2_str}"
-                
-                self.console.print(Panel(stats_text, title="📈 Resumen", border_style="green"))
+                stats_text += f"• Average R²: {avg_r2_str}\n"
+                stats_text += f"• Best R²: {best_r2_str}\n"
+                stats_text += f"• Worst R²: {worst_r2_str}"
+
+                self.console.print(Panel(stats_text, title="📈 Summary", border_style="green"))
         else:
-            print("🎯 ANÁLISIS DE MODELOS")
-            print(f"Total modelos: {len(results_data)}")
+            print("🎯 MODEL ANALYSIS")
+            print(f"Total models: {len(results_data)}")
             for i, result in enumerate(results_data[:5], 1):
                 r2_score = result.get('r2_score', 0)
                 r2_str = f"{r2_score:.4f}" if r2_score is not None and isinstance(r2_score, (int, float)) else "N/A"
                 print(f"{i}. {result.get('model', 'N/A')} - R²: {r2_str}")
     
     def _analyze_ensembles(self):
-        """Analizar ensembles"""
+        """Analyze ensembles"""
         ensemble_files = list(self.models_dir.glob("ensemble_*.json"))
-        
+
         if not ensemble_files:
             if self.console:
-                self.console.print("[yellow]⚠️ No hay ensembles para analizar[/yellow]")
+                self.console.print("[yellow]⚠️ No ensembles to analyze[/yellow]")
             else:
-                print("⚠️ No hay ensembles para analizar")
+                print("⚠️ No ensembles to analyze")
             return
-        
-        # Similar al análisis de modelos pero para ensembles
+
         if self.console:
-            self.console.print("[blue]📊 Análisis de ensembles implementado en _compare_ensembles()[/blue]")
+            self.console.print("[blue]📊 Ensemble analysis implemented in _compare_ensembles()[/blue]")
         else:
-            print("📊 Ver comparación de ensembles en el menú de ensembles")
+            print("📊 See ensemble comparison in the ensembles menu")
     
     def _analyze_hyperparams(self):
-        """Analizar hiperparámetros"""
+        """Analyze hyperparameters"""
         if not self.saved_hyperparams:
             if self.console:
-                self.console.print("[yellow]⚠️ No hay optimizaciones de hiperparámetros para analizar[/yellow]")
+                self.console.print("[yellow]⚠️ No hyperparameter optimizations to analyze[/yellow]")
             else:
-                print("⚠️ No hay optimizaciones para analizar")
+                print("⚠️ No optimizations to analyze")
             return
-        
+
         if self.console:
-            self.console.print("[blue]📊 Análisis de hiperparámetros implementado en _compare_hyperopt_results()[/blue]")
+            self.console.print("[blue]📊 Hyperparameter analysis implemented in _compare_hyperopt_results()[/blue]")
         else:
-            print("📊 Ver comparación de hiperparámetros en el menú de optimización")
+            print("📊 See hyperparameter comparison in the optimization menu")
     
     def _analyze_system(self):
-        """Análisis completo del sistema"""
+        """Full system analysis"""
         if self.console:
-            # Análisis completo con métricas del sistema
             system_panel = Panel.fit(
-                "[bold green]🔍 ANÁLISIS COMPLETO DEL SISTEMA[/bold green]\n"
-                f"[cyan]Modelos entrenados:[/cyan] {len(list(self.results_dir.glob('*.json')))}\n"
-                f"[cyan]Ensembles creados:[/cyan] {len(list(self.models_dir.glob('ensemble_*.json')))}\n"
-                f"[cyan]Optimizaciones:[/cyan] {len(self.saved_hyperparams)}\n"
-                f"[cyan]Estado GPU:[/cyan] {self.environment_status['gpu_config'].get('pytorch_device', 'N/A') if self.environment_status else 'N/A'}\n"
-                f"[cyan]Dependencias:[/cyan] {sum(self.environment_status['dependencies'].values()) if self.environment_status else 0}/11",
+                "[bold green]🔍 FULL SYSTEM ANALYSIS[/bold green]\n"
+                f"[cyan]Trained models:[/cyan] {len(list(self.results_dir.glob('*.json')))}\n"
+                f"[cyan]Created ensembles:[/cyan] {len(list(self.models_dir.glob('ensemble_*.json')))}\n"
+                f"[cyan]Optimizations:[/cyan] {len(self.saved_hyperparams)}\n"
+                f"[cyan]GPU status:[/cyan] {self.environment_status['gpu_config'].get('pytorch_device', 'N/A') if self.environment_status else 'N/A'}\n"
+                f"[cyan]Dependencies:[/cyan] {sum(self.environment_status['dependencies'].values()) if self.environment_status else 0}/11",
                 border_style="green"
             )
             self.console.print(system_panel)
         else:
-            print("🔍 ANÁLISIS COMPLETO DEL SISTEMA")
-            print(f"Modelos: {len(list(self.results_dir.glob('*.json')))}")
+            print("🔍 FULL SYSTEM ANALYSIS")
+            print(f"Models: {len(list(self.results_dir.glob('*.json')))}")
             print(f"Ensembles: {len(list(self.models_dir.glob('ensemble_*.json')))}")
-            print(f"Optimizaciones: {len(self.saved_hyperparams)}")
+            print(f"Optimizations: {len(self.saved_hyperparams)}")
     
     def _export_results(self):
-        """Exportar resultados"""
+        """Export results"""
         if self.console:
-            format_choice = Prompt.ask("Formato de exportación", choices=["csv", "json", "excel"], default="csv")
-            
+            format_choice = Prompt.ask("Export format", choices=["csv", "json", "excel"], default="csv")
+
             try:
                 export_file = self.results_dir / f"hyperion3_results_{datetime.now().strftime('%Y%m%d_%H%M%S')}.{format_choice}"
-                
-                # Recopilar todos los resultados
+
+                # Collect all results
                 all_results = []
                 for result_file in self.results_dir.glob("*.json"):
                     try:
@@ -2986,63 +2984,63 @@ class HyperionMainSystem:
                     with open(export_file, 'w') as f:
                         json.dump(all_results, f, indent=2)
                 
-                self.console.print(f"[green]✅ Resultados exportados: {export_file}[/green]")
+                self.console.print(f"[green]✅ Results exported: {export_file}[/green]")
                 
             except Exception as e:
                 clear_live_context()
-                self.console.print(f"[red]❌ Error exportando: {e}[/red]")
+                self.console.print(f"[red]❌ Export error: {e}[/red]")
         else:
-            print("📁 Exportación de resultados disponible en modo gráfico")
+            print("📁 Results export available in graphical mode")
     
     def configuration_menu(self):
-        """Menú de configuración"""
+        """Configuration menu"""
         if not self.console:
             return self._simple_configuration_menu()
-        
+
         self.console.clear()
-        
+
         title_panel = Panel.fit(
-            "[bold cyan]⚙️ CONFIGURACIÓN DEL SISTEMA[/bold cyan]\n"
-            "[dim]Gestiona configuraciones y parámetros del sistema[/dim]",
+            "[bold cyan]⚙️ SYSTEM CONFIGURATION[/bold cyan]\n"
+            "[dim]Manage system configurations and parameters[/dim]",
             border_style="cyan"
         )
         self.console.print(title_panel)
-        
-        # Configuraciones disponibles
-        config_table = Table(title="⚙️ Configuraciones", show_header=True, header_style="bold green")
-        config_table.add_column("Opción", style="cyan", width=8)
-        config_table.add_column("Configuración", style="white", width=20)
-        config_table.add_column("Estado", style="green", width=15)
-        config_table.add_column("Descripción", style="dim", width=25)
-        
+
+        # Available configurations
+        config_table = Table(title="⚙️ Configurations", show_header=True, header_style="bold green")
+        config_table.add_column("Option", style="cyan", width=8)
+        config_table.add_column("Configuration", style="white", width=20)
+        config_table.add_column("Status", style="green", width=15)
+        config_table.add_column("Description", style="dim", width=25)
+
         config_options = [
-            ("1", "Entorno GPU/CPU", "✅ Configurado", "Configuración de hardware"),
-            ("2", "Modelos por defecto", "⚙️ Personalizable", "Modelos a entrenar por defecto"),
-            ("3", "Parámetros ML", "⚙️ Personalizable", "Hiperparámetros por defecto"),
-            ("4", "Directorios", "✅ Configurado", "Rutas de datos y resultados"),
-            ("5", "Logging", "✅ Activo", "Configuración de logs"),
-            ("6", "Exportar config", "📁 Disponible", "Exportar configuración actual"),
-            ("7", "Importar config", "📁 Disponible", "Importar configuración"),
+            ("1", "GPU/CPU Environment", "✅ Configured", "Hardware configuration"),
+            ("2", "Default models", "⚙️ Customizable", "Models to train by default"),
+            ("3", "ML Parameters", "⚙️ Customizable", "Default hyperparameters"),
+            ("4", "Directories", "✅ Configured", "Data and results paths"),
+            ("5", "Logging", "✅ Active", "Log configuration"),
+            ("6", "Export config", "📁 Available", "Export current configuration"),
+            ("7", "Import config", "📁 Available", "Import configuration"),
         ]
-        
+
         for option, config_name, status, desc in config_options:
             config_table.add_row(option, config_name, status, desc)
-        
+
         self.console.print(config_table)
-        
-        # Opciones
+
+        # Options
         options_panel = Panel(
-            "[cyan]Opciones disponibles:[/cyan]\n"
-            "• [bold]1-7[/bold]: Configurar opción específica\n"
-            "• [bold]reset[/bold]: Restaurar configuración por defecto\n"
-            "• [bold]save[/bold]: Guardar configuración actual\n"
-            "• [bold]back[/bold]: Volver al menú principal",
-            title="⚙️ Opciones",
+            "[cyan]Available options:[/cyan]\n"
+            "• [bold]1-7[/bold]: Configure specific option\n"
+            "• [bold]reset[/bold]: Restore default configuration\n"
+            "• [bold]save[/bold]: Save current configuration\n"
+            "• [bold]back[/bold]: Back to main menu",
+            title="⚙️ Options",
             border_style="blue"
         )
         self.console.print(options_panel)
-        
-        choice = Prompt.ask("🎯 Selecciona opción", choices=["1", "2", "3", "4", "5", "6", "7", "reset", "save", "back"], default="back")
+
+        choice = Prompt.ask("🎯 Select option", choices=["1", "2", "3", "4", "5", "6", "7", "reset", "save", "back"], default="back")
         
         if choice == "back":
             return
@@ -3066,15 +3064,15 @@ class HyperionMainSystem:
             self._save_config()
     
     def _simple_configuration_menu(self):
-        """Menú simple de configuración"""
-        print("\n⚙️ CONFIGURACIÓN DEL SISTEMA")
+        """Simple configuration menu"""
+        print("\n⚙️ SYSTEM CONFIGURATION")
         print("=" * 40)
-        print("1. Ver configuración actual")
-        print("2. Exportar configuración")
-        print("3. Resetear configuración")
-        print("4. back - Volver")
-        
-        choice = input("\nSelecciona: ")
+        print("1. View current configuration")
+        print("2. Export configuration")
+        print("3. Reset configuration")
+        print("4. back - Back")
+
+        choice = input("\nSelect: ")
         if choice == "1":
                        self._show_current_config()
         elif choice == "2":
@@ -3083,62 +3081,62 @@ class HyperionMainSystem:
             self._reset_config()
     
     def _configure_hardware(self):
-        """Configurar hardware"""
+        """Configure hardware"""
         if self.console:
             current_device = self.environment_status['gpu_config'].get('pytorch_device', 'cpu') if self.environment_status else 'cpu'
-            
-            content = f"[green]🖥️ Configuración de Hardware[/green]\n\n"
-            content += f"[cyan]Dispositivo actual:[/cyan] {current_device}\n"
+
+            content = f"[green]🖥️ Hardware Configuration[/green]\n\n"
+            content += f"[cyan]Current device:[/cyan] {current_device}\n"
             content += f"[cyan]CPU Cores:[/cyan] {os.cpu_count()}\n"
-            
+
             if 'cuda' in current_device.lower():
-                content += "[yellow]💡 GPU CUDA detectada y configurada[/yellow]\n"
+                content += "[yellow]💡 CUDA GPU detected and configured[/yellow]\n"
             elif 'mps' in current_device.lower():
-                content += "[yellow]💡 GPU Apple Silicon (MPS) detectada[/yellow]\n"
+                content += "[yellow]💡 Apple Silicon GPU (MPS) detected[/yellow]\n"
             else:
-                content += "[blue]ℹ️ Usando CPU - considerar GPU para mejor rendimiento[/blue]\n"
-            
+                content += "[blue]ℹ️ Using CPU - consider GPU for better performance[/blue]\n"
+
             self.console.print(Panel(content, title="🖥️ Hardware", border_style="green"))
         else:
-            print("🖥️ Configuración de hardware mostrada en modo gráfico")
+            print("🖥️ Hardware configuration shown in graphical mode")
     
     def _configure_default_models(self):
-        """Configurar modelos por defecto"""
+        """Configure default models"""
         if self.console:
-            self.console.print("[cyan]⚙️ Configuración de modelos por defecto[/cyan]")
-            self.console.print("Configuración actual guardada en self.available_models")
+            self.console.print("[cyan]⚙️ Default models configuration[/cyan]")
+            self.console.print("Current configuration stored in self.available_models")
         else:
-            print("⚙️ Modelos por defecto configurados")
-    
+            print("⚙️ Default models configured")
+
     def _configure_ml_params(self):
-        """Configurar parámetros ML"""
+        """Configure ML parameters"""
         if self.console:
-            self.console.print("[cyan]🎯 Configuración de parámetros ML[/cyan]")
-            self.console.print("Configuración de hiperparámetros por defecto")
+            self.console.print("[cyan]🎯 ML parameters configuration[/cyan]")
+            self.console.print("Default hyperparameters configuration")
         else:
-            print("🎯 Parámetros ML configurados")
-    
+            print("🎯 ML parameters configured")
+
     def _configure_directories(self):
-        """Configurar directorios"""
+        """Configure directories"""
         if self.console:
-            content = f"[green]📁 Configuración de Directorios[/green]\n\n"
-            content += f"[cyan]Resultados:[/cyan] {self.results_dir}\n"
-            content += f"[cyan]Modelos:[/cyan] {self.models_dir}\n"
-            content += f"[cyan]Hiperparámetros:[/cyan] {self.hyperparams_dir}\n"
-            
-            self.console.print(Panel(content, title="📁 Directorios", border_style="blue"))
+            content = f"[green]📁 Directory Configuration[/green]\n\n"
+            content += f"[cyan]Results:[/cyan] {self.results_dir}\n"
+            content += f"[cyan]Models:[/cyan] {self.models_dir}\n"
+            content += f"[cyan]Hyperparameters:[/cyan] {self.hyperparams_dir}\n"
+
+            self.console.print(Panel(content, title="📁 Directories", border_style="blue"))
         else:
-            print("📁 Directorios configurados")
-    
+            print("📁 Directories configured")
+
     def _configure_logging(self):
-        """Configurar logging"""
+        """Configure logging"""
         if self.console:
-            self.console.print("[cyan]📝 Configuración de logging activa[/cyan]")
+            self.console.print("[cyan]📝 Logging configuration active[/cyan]")
         else:
-            print("📝 Logging configurado")
+            print("📝 Logging configured")
     
     def _export_config(self):
-        """Exportar configuración"""
+        """Export configuration"""
         try:
             config_data = {
                 'available_models': self.available_models,
@@ -3156,51 +3154,51 @@ class HyperionMainSystem:
                 json.dump(config_data, f, indent=2)
             
             if self.console:
-                self.console.print(f"[green]✅ Configuración exportada: {config_file}[/green]")
+                self.console.print(f"[green]✅ Configuration exported: {config_file}[/green]")
             else:
-                print(f"✅ Configuración exportada: {config_file}")
-                
+                print(f"✅ Configuration exported: {config_file}")
+
         except Exception as e:
             clear_live_context()
             if self.console:
-                self.console.print(f"[red]❌ Error exportando: {e}[/red]")
+                self.console.print(f"[red]❌ Export error: {e}[/red]")
             else:
                 print(f"❌ Error: {e}")
     
     def _import_config(self):
-        """Importar configuración"""
+        """Import configuration"""
         config_file = Path("hyperion3_config.json")
         if not config_file.exists():
             if self.console:
-                self.console.print("[yellow]⚠️ No se encontró archivo de configuración[/yellow]")
+                self.console.print("[yellow]⚠️ Configuration file not found[/yellow]")
             else:
-                print("⚠️ Archivo de configuración no encontrado")
+                print("⚠️ Configuration file not found")
             return
-        
+
         try:
             with open(config_file, 'r') as f:
                 config_data = json.load(f)
-            
-            # Aplicar configuración
+
+            # Apply configuration
             if 'available_models' in config_data:
                 self.available_models = config_data['available_models']
-            
+
             if self.console:
-                self.console.print("[green]✅ Configuración importada exitosamente[/green]")
+                self.console.print("[green]✅ Configuration imported successfully[/green]")
             else:
-                print("✅ Configuración importada")
-                
+                print("✅ Configuration imported")
+
         except Exception as e:
             clear_live_context()
             if self.console:
-                self.console.print(f"[red]❌ Error importando: {e}[/red]")
+                self.console.print(f"[red]❌ Import error: {e}[/red]")
             else:
                 print(f"❌ Error: {e}")
     
     def _reset_config(self):
-        """Resetear configuración"""
+        """Reset configuration"""
         if self.console:
-            confirm = Confirm.ask("¿Resetear configuración a valores por defecto?", default=False)
+            confirm = Confirm.ask("Reset configuration to default values?", default=False)
             if confirm:
                 self.available_models = {
                     'sklearn': ['random_forest', 'gradient_boosting', 'extra_trees', 'ridge', 'lasso'],
@@ -3208,73 +3206,73 @@ class HyperionMainSystem:
                     'pytorch': ['mlp', 'lstm', 'transformer'],
                     'automl': ['flaml_auto', 'optuna_ensemble']
                 }
-                self.console.print("[green]✅ Configuración reseteada[/green]")
+                self.console.print("[green]✅ Configuration reset[/green]")
         else:
-            confirm = input("¿Resetear configuración? (y/N): ")
+            confirm = input("Reset configuration? (y/N): ")
             if confirm.lower() == 'y':
-                print("✅ Configuración reseteada")
-    
+                print("✅ Configuration reset")
+
     def _save_config(self):
-        """Guardar configuración actual"""
+        """Save current configuration"""
         self._export_config()
-    
+
     def _show_current_config(self):
-        """Mostrar configuración actual"""
-        print("⚙️ CONFIGURACIÓN ACTUAL")
-        print(f"Modelos disponibles: {sum(len(models) for models in self.available_models.values())}")
-        print(f"Directorios configurados: 3")
+        """Show current configuration"""
+        print("⚙️ CURRENT CONFIGURATION")
+        print(f"Available models: {sum(len(models) for models in self.available_models.values())}")
+        print(f"Configured directories: 3")
     
     def monitoring_menu(self):
-        """Menú de monitoreo"""
+        """Monitoring menu"""
         if not self.console:
             return self._simple_monitoring_menu()
-        
+
         self.console.clear()
-        
+
         title_panel = Panel.fit(
-            "[bold white]📈 MONITOREO DEL SISTEMA[/bold white]\n"
-            "[dim]Monitorea el estado y rendimiento del sistema en tiempo real[/dim]",
+            "[bold white]📈 SYSTEM MONITORING[/bold white]\n"
+            "[dim]Monitor system status and performance in real time[/dim]",
             border_style="white"
         )
         self.console.print(title_panel)
-        
-        # Estado del sistema en tiempo real
-        system_table = Table(title="🔍 Estado en Tiempo Real", show_header=True, header_style="bold green")
-        system_table.add_column("Componente", style="cyan", width=20)
-        system_table.add_column("Estado", style="green", width=15)
-        system_table.add_column("Detalles", style="white", width=25)
-        
-        # Verificar archivos y directorios
+
+        # Real-time system status
+        system_table = Table(title="🔍 Real-Time Status", show_header=True, header_style="bold green")
+        system_table.add_column("Component", style="cyan", width=20)
+        system_table.add_column("Status", style="green", width=15)
+        system_table.add_column("Details", style="white", width=25)
+
+        # Check files and directories
         results_count = len(list(self.results_dir.glob("*.json")))
         ensembles_count = len(list(self.models_dir.glob("ensemble_*.json")))
-        
-        system_table.add_row("Resultados", f"✅ {results_count} archivos", "Modelos entrenados")
-        system_table.add_row("Ensembles", f"✅ {ensembles_count} archivos", "Ensembles creados")
-        system_table.add_row("Hiperparámetros", f"✅ {len(self.saved_hyperparams)} configs", "Optimizaciones guardadas")
-        
+
+        system_table.add_row("Results", f"✅ {results_count} files", "Trained models")
+        system_table.add_row("Ensembles", f"✅ {ensembles_count} files", "Created ensembles")
+        system_table.add_row("Hyperparameters", f"✅ {len(self.saved_hyperparams)} configs", "Saved optimizations")
+
         if self.environment_status:
             gpu_device = self.environment_status['gpu_config'].get('pytorch_device', 'cpu')
             deps_active = sum(self.environment_status['dependencies'].values())
-            system_table.add_row("GPU/CPU", f"✅ {gpu_device}", "Dispositivo de cómputo")
-            system_table.add_row("Dependencias", f"✅ {deps_active}/11", "Librerías disponibles")
-        
+            system_table.add_row("GPU/CPU", f"✅ {gpu_device}", "Compute device")
+            system_table.add_row("Dependencies", f"✅ {deps_active}/11", "Available libraries")
+
         self.console.print(system_table)
-        
-        # Opciones de monitoreo
+
+        # Monitoring options
         options_panel = Panel(
-            "[cyan]Opciones de monitoreo:[/cyan]\n"
-            "• [bold]logs[/bold]: Ver logs del sistema\n"
-            "• [bold]performance[/bold]: Métricas de rendimiento\n"
-            "• [bold]disk[/bold]: Uso de disco\n"
-            "• [bold]memory[/bold]: Uso de memoria\n"
-            "• [bold]realtime[/bold]: Monitor en tiempo real\n"
-            "• [bold]back[/bold]: Volver al menú principal",
-            title="📊 Opciones",
+            "[cyan]Monitoring options:[/cyan]\n"
+            "• [bold]logs[/bold]: View system logs\n"
+            "• [bold]performance[/bold]: Performance metrics\n"
+            "• [bold]disk[/bold]: Disk usage\n"
+            "• [bold]memory[/bold]: Memory usage\n"
+            "• [bold]realtime[/bold]: Real-time monitor\n"
+            "• [bold]back[/bold]: Back to main menu",
+            title="📊 Options",
             border_style="blue"
         )
         self.console.print(options_panel)
-        
-        choice = Prompt.ask("🎯 Selecciona monitoreo", choices=["logs", "performance", "disk", "memory", "realtime", "back"], default="performance")
+
+        choice = Prompt.ask("🎯 Select monitoring", choices=["logs", "performance", "disk", "memory", "realtime", "back"], default="performance")
         
         if choice == "back":
             return
@@ -3290,141 +3288,139 @@ class HyperionMainSystem:
             self._realtime_monitor()
     
     def _simple_monitoring_menu(self):
-        """Menú simple de monitoreo"""
-        print("\n📈 MONITOREO DEL SISTEMA")
+        """Simple monitoring menu"""
+        print("\n📈 SYSTEM MONITORING")
         print("=" * 40)
-        print("1. Estado del sistema")
-        print("2. Rendimiento")
-        print("3. back - Volver")
-        
-        choice = input("\nSelecciona: ")
+        print("1. System status")
+        print("2. Performance")
+        print("3. back - Back")
+
+        choice = input("\nSelect: ")
         if choice == "1":
             self.show_system_status()
         elif choice == "2":
             self._show_performance()
     
     def _show_logs(self):
-        """Mostrar logs del sistema"""
-       
+        """Show system logs"""
         if self.console:
-            self.console.print("[cyan]📝 Logs del sistema disponibles en hyperion3.log[/cyan]")
+            self.console.print("[cyan]📝 System logs available in hyperion3.log[/cyan]")
         else:
-            print("📝 Ver logs en hyperion3.log")
-    
+            print("📝 See logs in hyperion3.log")
+
     def _show_performance(self):
-        """Mostrar métricas de rendimiento"""
+        """Show performance metrics"""
         if self.console:
-            # Calcular métricas de rendimiento
             total_models = len(list(self.results_dir.glob("*.json")))
             total_ensembles = len(list(self.models_dir.glob("ensemble_*.json")))
             total_hyperopt = len(self.saved_hyperparams)
-            
-            perf_text = f"[green]⚡ Métricas de Rendimiento[/green]\n\n"
-            perf_text += f"[cyan]Productividad:[/cyan]\n"
-            perf_text += f"• Modelos entrenados: {total_models}\n"
-            perf_text += f"• Ensembles creados: {total_ensembles}\n"
-            perf_text += f"• Optimizaciones: {total_hyperopt}\n\n"
-            perf_text += f"[cyan]Eficiencia:[/cyan]\n"
-            perf_text += f"• Total experimentos: {total_models + total_ensembles + total_hyperopt}\n"
-            perf_text += f"• Sistema activo: ✅\n"
-            
+
+            perf_text = f"[green]⚡ Performance Metrics[/green]\n\n"
+            perf_text += f"[cyan]Productivity:[/cyan]\n"
+            perf_text += f"• Trained models: {total_models}\n"
+            perf_text += f"• Created ensembles: {total_ensembles}\n"
+            perf_text += f"• Optimizations: {total_hyperopt}\n\n"
+            perf_text += f"[cyan]Efficiency:[/cyan]\n"
+            perf_text += f"• Total experiments: {total_models + total_ensembles + total_hyperopt}\n"
+            perf_text += f"• System active: ✅\n"
+
             self.console.print(Panel(perf_text, title="⚡ Performance", border_style="green"))
         else:
-            print("⚡ MÉTRICAS DE RENDIMIENTO")
-            print(f"Modelos entrenados: {len(list(self.results_dir.glob('*.json')))}")
+            print("⚡ PERFORMANCE METRICS")
+            print(f"Trained models: {len(list(self.results_dir.glob('*.json')))}")
             print(f"Ensembles: {len(list(self.models_dir.glob('ensemble_*.json')))}")
-    
+
     def _show_disk_usage(self):
-        """Mostrar uso de disco"""
+        """Show disk usage"""
         if self.console:
-            self.console.print("[cyan]💾 Análisis de uso de disco disponible[/cyan]")
+            self.console.print("[cyan]💾 Disk usage analysis available[/cyan]")
         else:
-            print("💾 Uso de disco")
-    
+            print("💾 Disk usage")
+
     def _show_memory_usage(self):
-        """Mostrar uso de memoria"""
+        """Show memory usage"""
         if self.console:
-            self.console.print("[cyan]🧠 Análisis de memoria disponible[/cyan]")
+            self.console.print("[cyan]🧠 Memory analysis available[/cyan]")
         else:
-            print("🧠 Uso de memoria")
-    
+            print("🧠 Memory usage")
+
     def _realtime_monitor(self):
-        """Monitor en tiempo real"""
+        """Real-time monitor"""
         if self.console:
-            self.console.print("[cyan]📊 Monitor en tiempo real - Presiona Ctrl+C para salir[/cyan]")
+            self.console.print("[cyan]📊 Real-time monitor - Press Ctrl+C to exit[/cyan]")
             try:
                 import time
-                for i in range(10):  # 10 segundos de demo
+                for i in range(10):  # 10 second demo
                     self.console.clear()
-                    self.console.print(f"[green]📊 Monitor en Tiempo Real - {i+1}/10s[/green]")
-                    self.console.print(f"Tiempo: {datetime.now().strftime('%H:%M:%S')}")
-                    self.console.print(f"Modelos: {len(list(self.results_dir.glob('*.json')))}")
+                    self.console.print(f"[green]📊 Real-Time Monitor - {i+1}/10s[/green]")
+                    self.console.print(f"Time: {datetime.now().strftime('%H:%M:%S')}")
+                    self.console.print(f"Models: {len(list(self.results_dir.glob('*.json')))}")
                     time.sleep(1)
             except KeyboardInterrupt:
-                self.console.print("[yellow]⏹️ Monitor detenido[/yellow]")
+                self.console.print("[yellow]⏹️ Monitor stopped[/yellow]")
         else:
-            print("📊 Monitor en tiempo real disponible en modo gráfico")
+            print("📊 Real-time monitor available in graphical mode")
     
     def show_help(self):
-        """Mostrar ayuda"""
+        """Show help"""
         if self.console:
             help_text = """
-[bold cyan]🆘 AYUDA - HYPERION3[/bold cyan]
+[bold cyan]🆘 HELP - HYPERION3[/bold cyan]
 
-[yellow]Comandos principales:[/yellow]
-• [bold]1-6[/bold]: Navegar por las secciones principales
-• [bold]h[/bold]: Mostrar esta ayuda
-• [bold]s[/bold]: Estado del sistema
-• [bold]q[/bold]: Salir rápido
+[yellow]Main commands:[/yellow]
+• [bold]1-6[/bold]: Navigate main sections
+• [bold]h[/bold]: Show this help
+• [bold]s[/bold]: System status
+• [bold]q[/bold]: Quick exit
 
-[yellow]Entrenamiento de modelos:[/yellow]
-• [bold]s1, s2, ...[/bold]: Modelos sklearn (s1=Random Forest)
-• [bold]e1, e2, e3[/bold]: Modelos ensemble (e1=XGBoost, e2=LightGBM, e3=CatBoost)
-• [bold]p1, p2, p3[/bold]: Modelos PyTorch
-• [bold]a1, a2[/bold]: Modelos AutoML
+[yellow]Model training:[/yellow]
+• [bold]s1, s2, ...[/bold]: Sklearn models (s1=Random Forest)
+• [bold]e1, e2, e3[/bold]: Ensemble models (e1=XGBoost, e2=LightGBM, e3=CatBoost)
+• [bold]p1, p2, p3[/bold]: PyTorch models
+• [bold]a1, a2[/bold]: AutoML models
 
-[yellow]Opciones especiales:[/yellow]
-• [bold]all[/bold]: Entrenar todos los modelos
-• [bold]sklearn/ensemble/pytorch/automl[/bold]: Entrenar categoría completa
+[yellow]Special options:[/yellow]
+• [bold]all[/bold]: Train all models
+• [bold]sklearn/ensemble/pytorch/automl[/bold]: Train full category
             """
             self.console.print(Panel(help_text, border_style="blue"))
         else:
-            print("🆘 AYUDA - HYPERION3")
-            print("h: ayuda, s: estado, q: salir")
-            print("1-6: secciones principales")
+            print("🆘 HELP - HYPERION3")
+            print("h: help, s: status, q: quit")
+            print("1-6: main sections")
     
     def show_system_status(self):
-        """Mostrar estado del sistema"""
+        """Show system status"""
         if not self.environment_status:
             self.initialize_system()
-        
+
         if self.console and self.environment_status:
             deps = self.environment_status.get('dependencies', {})
             gpu = self.environment_status.get('gpu_config', {})
-            
+
             status_text = f"""
-[bold green]💾 Dependencias:[/bold green]
+[bold green]💾 Dependencies:[/bold green]
 PyTorch: {'✅' if deps.get('pytorch') else '❌'} | XGBoost: {'✅' if deps.get('xgboost') else '❌'} | LightGBM: {'✅' if deps.get('lightgbm') else '❌'}
 CatBoost: {'✅' if deps.get('catboost') else '❌'} | Optuna: {'✅' if deps.get('optuna') else '❌'} | FLAML: {'✅' if deps.get('flaml') else '❌'}
 
 [bold blue]🖥️ Hardware:[/bold blue]
-GPU Device: {gpu.get('pytorch_device', 'No detectado')}
-CPU Cores: {os.cpu_count() or 'No detectado'}
+GPU Device: {gpu.get('pytorch_device', 'Not detected')}
+CPU Cores: {os.cpu_count() or 'Not detected'}
 
-[bold yellow]📊 Estadísticas:[/bold yellow]
-Modelos disponibles: {sum(len(models) for models in self.available_models.values())}
-Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
+[bold yellow]📊 Statistics:[/bold yellow]
+Available models: {sum(len(models) for models in self.available_models.values())}
+Saved results: {len(list(self.results_dir.glob('*.json')))}
             """
-            self.console.print(Panel(status_text, title="📊 Estado del Sistema", border_style="green"))
+            self.console.print(Panel(status_text, title="📊 System Status", border_style="green"))
         else:
-            print("📊 ESTADO DEL SISTEMA")
+            print("📊 SYSTEM STATUS")
             gpu_config = self.environment_status.get('gpu_config', {}) if self.environment_status else {}
             dependencies = self.environment_status.get('dependencies', {}) if self.environment_status else {}
             print(f"GPU: {gpu_config.get('pytorch_device', 'cpu')}")
-            print(f"Dependencias activas: {sum(dependencies.values())}/11")
+            print(f"Active dependencies: {sum(dependencies.values())}/11")
     
     def load_saved_hyperparams(self):
-        """Cargar hiperparámetros guardados"""
+        """Load saved hyperparameters"""
         try:
             hyperparams_file = self.hyperparams_dir / "saved_hyperparams.json"
             if hyperparams_file.exists():
@@ -3434,84 +3430,84 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
             self.saved_hyperparams = {}
     
     def data_management_menu(self):
-        """Menú de gestión de datos"""
+        """Data management menu"""
         try:
             from utils.data_downloader import CryptoDataDownloader
-            
+
             if self.console:
-                self.console.print(Panel("💾 GESTIÓN DE DATOS\nDescarga y gestiona datos de criptomonedas", title="💾 DATOS"))
-                
-                table = Table(title="💾 Opciones de Datos")
+                self.console.print(Panel("💾 DATA MANAGEMENT\nDownload and manage cryptocurrency data", title="💾 DATA"))
+
+                table = Table(title="💾 Data Options")
                 table.add_column("ID", style="cyan")
-                table.add_column("Acción", style="green")
-                table.add_column("Descripción", style="yellow")
-                
-                table.add_row("1", "Descargar datos", "Descargar nuevos datos de mercado")
-                table.add_row("2", "Ver datos disponibles", "Mostrar datos existentes")
-                table.add_row("3", "Eliminar datos", "Limpiar datos antiguos")
-                table.add_row("back", "Volver", "Volver al menú principal")
-                
+                table.add_column("Action", style="green")
+                table.add_column("Description", style="yellow")
+
+                table.add_row("1", "Download data", "Download new market data")
+                table.add_row("2", "View available data", "Show existing data")
+                table.add_row("3", "Delete data", "Clean old data")
+                table.add_row("back", "Back", "Back to main menu")
+
                 self.console.print(table)
-                
-                choice = Prompt.ask("🎯 Selecciona opción", choices=["1", "2", "3", "back"], default="back")
+
+                choice = Prompt.ask("🎯 Select option", choices=["1", "2", "3", "back"], default="back")
             else:
-                print("\n💾 GESTIÓN DE DATOS")
-                print("1. Descargar datos")
-                print("2. Ver datos disponibles")
-                print("3. Eliminar datos")
-                print("back. Volver")
-                choice = input("🎯 Selecciona opción [1/2/3/back] (back): ").strip() or "back"
-            
+                print("\n💾 DATA MANAGEMENT")
+                print("1. Download data")
+                print("2. View available data")
+                print("3. Delete data")
+                print("back. Back")
+                choice = input("🎯 Select option [1/2/3/back] (back): ").strip() or "back"
+
             if choice == "1":
                 self._download_data()
             elif choice == "2":
                 self._show_available_data()
             elif choice == "3":
                 self._clean_data()
-            
+
         except ImportError:
             if self.console:
-                self.console.print("[red]❌ Error: Módulo de descarga de datos no disponible[/red]")
+                self.console.print("[red]❌ Error: Data download module not available[/red]")
             else:
-                print("❌ Error: Módulo de descarga de datos no disponible")
+                print("❌ Error: Data download module not available")
         except Exception as e:
             clear_live_context()
             if self.console:
-                self.console.print(f"[red]❌ Error en gestión de datos: {e}[/red]")
+                self.console.print(f"[red]❌ Error in data management: {e}[/red]")
             else:
-                print(f"❌ Error en gestión de datos: {e}")
+                print(f"❌ Error in data management: {e}")
     
     def preprocessing_menu(self):
-        """Menú de preprocesamiento avanzado"""
+        """Advanced preprocessing menu"""
         try:
             from utils.data_preprocessor import AdvancedDataPreprocessor
-            
+
             if self.console:
-                self.console.print(Panel("🔧 PREPROCESAMIENTO AVANZADO\nPreprocesa datos con técnicas avanzadas", title="🔧 PREPROCESAR"))
-                
-                table = Table(title="🔧 Opciones de Preprocesamiento")
+                self.console.print(Panel("🔧 ADVANCED PREPROCESSING\nPreprocess data with advanced techniques", title="🔧 PREPROCESS"))
+
+                table = Table(title="🔧 Preprocessing Options")
                 table.add_column("ID", style="cyan")
-                table.add_column("Método", style="green")
-                table.add_column("Descripción", style="yellow")
-                
-                table.add_row("1", "Preprocesamiento básico", "Limpieza y transformación básica")
-                table.add_row("2", "Ingeniería de features", "Creación de características avanzadas")
-                table.add_row("3", "Multi-timeframe", "Preprocesamiento para múltiples timeframes")
-                table.add_row("4", "Ver procesados", "Mostrar datos procesados")
-                table.add_row("back", "Volver", "Volver al menú principal")
-                
+                table.add_column("Method", style="green")
+                table.add_column("Description", style="yellow")
+
+                table.add_row("1", "Basic preprocessing", "Basic cleaning and transformation")
+                table.add_row("2", "Feature engineering", "Create advanced features")
+                table.add_row("3", "Multi-timeframe", "Preprocessing for multiple timeframes")
+                table.add_row("4", "View processed", "Show processed data")
+                table.add_row("back", "Back", "Back to main menu")
+
                 self.console.print(table)
-                
-                choice = Prompt.ask("🎯 Selecciona opción", choices=["1", "2", "3", "4", "back"], default="back")
+
+                choice = Prompt.ask("🎯 Select option", choices=["1", "2", "3", "4", "back"], default="back")
             else:
-                print("\n🔧 PREPROCESAMIENTO AVANZADO")
-                print("1. Preprocesamiento básico")
-                print("2. Ingeniería de features")
+                print("\n🔧 ADVANCED PREPROCESSING")
+                print("1. Basic preprocessing")
+                print("2. Feature engineering")
                 print("3. Multi-timeframe")
-                print("4. Ver procesados")
-                print("back. Volver")
-                choice = input("🎯 Selecciona opción [1/2/3/4/back] (back): ").strip() or "back"
-            
+                print("4. View processed")
+                print("back. Back")
+                choice = input("🎯 Select option [1/2/3/4/back] (back): ").strip() or "back"
+
             if choice == "1":
                 self._basic_preprocessing()
             elif choice == "2":
@@ -3520,49 +3516,49 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
                 self._multi_timeframe_preprocessing()
             elif choice == "4":
                 self._show_processed_data()
-                
+
         except ImportError:
             if self.console:
-                self.console.print("[red]❌ Error: Módulo de preprocesamiento no disponible[/red]")
+                self.console.print("[red]❌ Error: Preprocessing module not available[/red]")
             else:
-                print("❌ Error: Módulo de preprocesamiento no disponible")
+                print("❌ Error: Preprocessing module not available")
         except Exception as e:
             clear_live_context()
             if self.console:
-                self.console.print(f"[red]❌ Error en preprocesamiento: {e}[/red]")
+                self.console.print(f"[red]❌ Error in preprocessing: {e}[/red]")
             else:
-                print(f"❌ Error en preprocesamiento: {e}")
+                print(f"❌ Error in preprocessing: {e}")
     
     def multi_timeframe_menu(self):
-        """Menú de entrenamiento multi-timeframe"""
+        """Multi-timeframe training menu"""
         try:
             from utils.multi_timeframe_trainer import MultiTimeframeTrainer
-            
+
             if self.console:
-                self.console.print(Panel("🕐 ENTRENAMIENTO MULTI-TIMEFRAME\nEntrena modelos con múltiples timeframes", title="🕐 MULTI-TIMEFRAME"))
-                
-                table = Table(title="🕐 Opciones Multi-Timeframe")
+                self.console.print(Panel("🕐 MULTI-TIMEFRAME TRAINING\nTrain models with multiple timeframes", title="🕐 MULTI-TIMEFRAME"))
+
+                table = Table(title="🕐 Multi-Timeframe Options")
                 table.add_column("ID", style="cyan")
-                table.add_column("Acción", style="green")
-                table.add_column("Descripción", style="yellow")
-                
-                table.add_row("1", "Configurar timeframes", "Configurar timeframes para entrenamiento")
-                table.add_row("2", "Entrenar modelo", "Entrenar con múltiples timeframes")
-                table.add_row("3", "Ver resultados", "Mostrar resultados multi-timeframe")
-                table.add_row("4", "Comparar timeframes", "Comparar rendimiento por timeframe")
-                table.add_row("back", "Volver", "Volver al menú principal")
-                
+                table.add_column("Action", style="green")
+                table.add_column("Description", style="yellow")
+
+                table.add_row("1", "Configure timeframes", "Configure timeframes for training")
+                table.add_row("2", "Train model", "Train with multiple timeframes")
+                table.add_row("3", "View results", "Show multi-timeframe results")
+                table.add_row("4", "Compare timeframes", "Compare performance by timeframe")
+                table.add_row("back", "Back", "Back to main menu")
+
                 self.console.print(table)
-                
-                choice = Prompt.ask("🎯 Selecciona opción", choices=["1", "2", "3", "4", "back"], default="back")
+
+                choice = Prompt.ask("🎯 Select option", choices=["1", "2", "3", "4", "back"], default="back")
             else:
-                print("\n🕐 ENTRENAMIENTO MULTI-TIMEFRAME")
-                print("1. Configurar timeframes")
-                print("2. Entrenar modelo")
-                print("3. Ver resultados")
-                print("4. Comparar timeframes")
-                print("back. Volver")
-                choice = input("🎯 Selecciona opción [1/2/3/4/back] (back): ").strip() or "back"
+                print("\n🕐 MULTI-TIMEFRAME TRAINING")
+                print("1. Configure timeframes")
+                print("2. Train model")
+                print("3. View results")
+                print("4. Compare timeframes")
+                print("back. Back")
+                choice = input("🎯 Select option [1/2/3/4/back] (back): ").strip() or "back"
             
             if choice == "1":
                 self._configure_timeframes()
@@ -3575,117 +3571,117 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
                 
         except ImportError:
             if self.console:
-                self.console.print("[red]❌ Error: Módulo multi-timeframe no disponible[/red]")
+                self.console.print("[red]❌ Error: Multi-timeframe module not available[/red]")
             else:
-                print("❌ Error: Módulo multi-timeframe no disponible")
+                print("❌ Error: Multi-timeframe module not available")
         except Exception as e:
             clear_live_context()
             if self.console:
-                self.console.print(f"[red]❌ Error en multi-timeframe: {e}[/red]")
+                self.console.print(f"[red]❌ Error in multi-timeframe: {e}[/red]")
             else:
-                print(f"❌ Error en multi-timeframe: {e}")
+                print(f"❌ Error in multi-timeframe: {e}")
 
     def _download_data(self):
-        """Descargar datos de mercado usando el menú completo"""
+        """Download market data using the full downloader menu"""
         try:
             from utils.data_downloader import CryptoDataDownloader
             downloader = CryptoDataDownloader()
-            
-            # Usar el menú completo del descargador
+
+            # Use the downloader's full menu
             downloader.show_download_menu()
-                
+
         except Exception as e:
             clear_live_context()
             if self.console:
-                self.console.print(f"[red]❌ Error en descarga: {e}[/red]")
+                self.console.print(f"[red]❌ Download error: {e}[/red]")
             else:
-                print(f"❌ Error en descarga: {e}")
+                print(f"❌ Download error: {e}")
     
     def _show_available_data(self):
-        """Mostrar datos disponibles"""
+        """Show available data"""
         try:
             data_dir = Path("data")
             if not data_dir.exists():
                 if self.console:
-                    self.console.print("[yellow]⚠️ No se encontró directorio de datos[/yellow]")
+                    self.console.print("[yellow]⚠️ Data directory not found[/yellow]")
                 else:
-                    print("⚠️ No se encontró directorio de datos")
+                    print("⚠️ Data directory not found")
                 return
-            
+
             data_files = list(data_dir.glob("*.csv"))
             if not data_files:
                 if self.console:
-                    self.console.print("[yellow]⚠️ No se encontraron archivos de datos[/yellow]")
+                    self.console.print("[yellow]⚠️ No data files found[/yellow]")
                 else:
-                    print("⚠️ No se encontraron archivos de datos")
+                    print("⚠️ No data files found")
                 return
-            
+
             if self.console:
-                table = Table(title="📊 Datos Disponibles")
-                table.add_column("Archivo", style="cyan")
-                table.add_column("Tamaño", style="green")
-                table.add_column("Modificado", style="yellow")
-                
+                table = Table(title="📊 Available Data")
+                table.add_column("File", style="cyan")
+                table.add_column("Size", style="green")
+                table.add_column("Modified", style="yellow")
+
                 for file in data_files:
                     size = f"{file.stat().st_size / 1024:.1f} KB"
                     modified = datetime.fromtimestamp(file.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
                     table.add_row(file.name, size, modified)
-                
+
                 self.console.print(table)
             else:
-                print("\n📊 DATOS DISPONIBLES:")
+                print("\n📊 AVAILABLE DATA:")
                 for file in data_files:
                     size = f"{file.stat().st_size / 1024:.1f} KB"
                     print(f"  • {file.name} ({size})")
-                    
+
         except Exception as e:
             clear_live_context()
             if self.console:
-                self.console.print(f"[red]❌ Error mostrando datos: {e}[/red]")
+                self.console.print(f"[red]❌ Error showing data: {e}[/red]")
             else:
-                print(f"❌ Error mostrando datos: {e}")
+                print(f"❌ Error showing data: {e}")
     
     def _clean_data(self):
-        """Limpiar datos antiguos"""
+        """Clean old data"""
         try:
             if self.console:
-                confirm = Confirm.ask("¿Estás seguro de que quieres eliminar todos los datos?")
+                confirm = Confirm.ask("Are you sure you want to delete all data?")
             else:
-                confirm = input("¿Estás seguro de que quieres eliminar todos los datos? (y/N): ").strip().lower() == 'y'
-            
+                confirm = input("Are you sure you want to delete all data? (y/N): ").strip().lower() == 'y'
+
             if confirm:
                 data_dir = Path("data")
                 if data_dir.exists():
                     import shutil
                     shutil.rmtree(data_dir)
                     data_dir.mkdir(exist_ok=True)
-                    
+
                 if self.console:
-                    self.console.print("[green]✅ Datos eliminados exitosamente[/green]")
+                    self.console.print("[green]✅ Data deleted successfully[/green]")
                 else:
-                    print("✅ Datos eliminados exitosamente")
-            
+                    print("✅ Data deleted successfully")
+
         except Exception as e:
             clear_live_context()
             if self.console:
-                self.console.print(f"[red]❌ Error eliminando datos: {e}[/red]")
+                self.console.print(f"[red]❌ Error deleting data: {e}[/red]")
             else:
-                print(f"❌ Error eliminando datos: {e}")
+                print(f"❌ Error deleting data: {e}")
 
     def _basic_preprocessing(self):
-        """Preprocesamiento básico"""
+        """Basic preprocessing"""
         try:
             from utils.data_preprocessor import AdvancedDataPreprocessor
-            
+
             if self.console:
-                self.console.print("[blue]🔧 Ejecutando preprocesamiento básico...[/blue]")
+                self.console.print("[blue]🔧 Running basic preprocessing...[/blue]")
             else:
-                print("🔧 Ejecutando preprocesamiento básico...")
-            
-            # Crear instancia del preprocesador
+                print("🔧 Running basic preprocessing...")
+
+            # Create preprocessor instance
             preprocessor = AdvancedDataPreprocessor()
-            
-            # Configurar para preprocesamiento básico
+
+            # Configure for basic preprocessing
             preprocessor.feature_config = {
                 'basic_features': True,
                 'price_features': True,
@@ -3698,36 +3694,36 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
                 'target_engineering': True
             }
             
-            # Procesar todos los archivos disponibles
+            # Process all available files
             preprocessor._preprocess_all_files()
-            
+
             if self.console:
-                self.console.print("[green]✅ Preprocesamiento básico completado[/green]")
-                self.console.print("[dim]Los archivos procesados están en: data/processed/[/dim]")
+                self.console.print("[green]✅ Basic preprocessing completed[/green]")
+                self.console.print("[dim]Processed files are in: data/processed/[/dim]")
             else:
-                print("✅ Preprocesamiento básico completado")
-                print("Los archivos procesados están en: data/processed/")
-                
+                print("✅ Basic preprocessing completed")
+                print("Processed files are in: data/processed/")
+
         except Exception as e:
             if self.console:
-                self.console.print(f"[red]❌ Error en preprocesamiento básico: {e}[/red]")
+                self.console.print(f"[red]❌ Basic preprocessing error: {e}[/red]")
             else:
-                print(f"❌ Error en preprocesamiento básico: {e}")
+                print(f"❌ Basic preprocessing error: {e}")
     
     def _feature_engineering(self):
-        """Ingeniería de features"""
+        """Feature engineering"""
         try:
             from utils.data_preprocessor import AdvancedDataPreprocessor
-            
+
             if self.console:
-                self.console.print("[blue]⚙️ Ejecutando ingeniería de features...[/blue]")
+                self.console.print("[blue]⚙️ Running feature engineering...[/blue]")
             else:
-                print("⚙️ Ejecutando ingeniería de features...")
-            
-            # Crear instancia del preprocesador
+                print("⚙️ Running feature engineering...")
+
+            # Create preprocessor instance
             preprocessor = AdvancedDataPreprocessor()
-            
-            # Configurar para ingeniería completa de features
+
+            # Configure for full feature engineering
             preprocessor.feature_config = {
                 'basic_features': True,
                 'price_features': True,
@@ -3740,36 +3736,36 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
                 'target_engineering': True
             }
             
-            # Procesar todos los archivos disponibles
+            # Process all available files
             preprocessor._preprocess_all_files()
-            
+
             if self.console:
-                self.console.print("[green]✅ Features creadas exitosamente[/green]")
-                self.console.print("[dim]Los archivos con features están en: data/processed/[/dim]")
+                self.console.print("[green]✅ Features created successfully[/green]")
+                self.console.print("[dim]Feature files are in: data/processed/[/dim]")
             else:
-                print("✅ Features creadas exitosamente")
-                print("Los archivos con features están en: data/processed/")
-                
+                print("✅ Features created successfully")
+                print("Feature files are in: data/processed/")
+
         except Exception as e:
             if self.console:
-                self.console.print(f"[red]❌ Error en ingeniería de features: {e}[/red]")
+                self.console.print(f"[red]❌ Feature engineering error: {e}[/red]")
             else:
-                print(f"❌ Error en ingeniería de features: {e}")
+                print(f"❌ Feature engineering error: {e}")
     
     def _multi_timeframe_preprocessing(self):
-        """Preprocesamiento multi-timeframe"""
+        """Multi-timeframe preprocessing"""
         try:
             from utils.data_preprocessor import AdvancedDataPreprocessor
-            
+
             if self.console:
-                self.console.print("[blue]🕐 Ejecutando preprocesamiento multi-timeframe...[/blue]")
+                self.console.print("[blue]🕐 Running multi-timeframe preprocessing...[/blue]")
             else:
-                print("🕐 Ejecutando preprocesamiento multi-timeframe...")
-            
-            # Crear instancia del preprocesador
+                print("🕐 Running multi-timeframe preprocessing...")
+
+            # Create preprocessor instance
             preprocessor = AdvancedDataPreprocessor()
-            
-            # Configurar para análisis multi-timeframe completo
+
+            # Configure for full multi-timeframe analysis
             preprocessor.feature_config = {
                 'basic_features': True,
                 'price_features': True,
@@ -3782,66 +3778,66 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
                 'target_engineering': True
             }
             
-            # Procesar todos los archivos disponibles
+            # Process all available files
             preprocessor._preprocess_all_files()
-            
-            # También crear dataset multi-timeframe si es posible
+
+            # Also create multi-timeframe dataset if possible
             try:
                 preprocessor._create_multi_timeframe_dataset()
             except Exception as e:
                 if self.console:
-                    self.console.print(f"[yellow]⚠️ No se pudo crear dataset multi-timeframe: {e}[/yellow]")
+                    self.console.print(f"[yellow]⚠️ Could not create multi-timeframe dataset: {e}[/yellow]")
                 else:
-                    print(f"⚠️ No se pudo crear dataset multi-timeframe: {e}")
-            
+                    print(f"⚠️ Could not create multi-timeframe dataset: {e}")
+
             if self.console:
-                self.console.print("[green]✅ Preprocesamiento multi-timeframe completado[/green]")
-                self.console.print("[dim]Los archivos procesados están en: data/processed/[/dim]")
+                self.console.print("[green]✅ Multi-timeframe preprocessing completed[/green]")
+                self.console.print("[dim]Processed files are in: data/processed/[/dim]")
             else:
-                print("✅ Preprocesamiento multi-timeframe completado")
-                print("Los archivos procesados están en: data/processed/")
-                
+                print("✅ Multi-timeframe preprocessing completed")
+                print("Processed files are in: data/processed/")
+
         except Exception as e:
             if self.console:
-                self.console.print(f"[red]❌ Error en preprocesamiento multi-timeframe: {e}[/red]")
+                self.console.print(f"[red]❌ Multi-timeframe preprocessing error: {e}[/red]")
             else:
-                print(f"❌ Error en preprocesamiento multi-timeframe: {e}")
+                print(f"❌ Multi-timeframe preprocessing error: {e}")
     
     def _show_processed_data(self):
-        """Mostrar datos procesados"""
+        """Show processed data"""
         try:
             import json
             processed_dir = Path("data/processed")
             if not processed_dir.exists():
                 if self.console:
-                    self.console.print("[yellow]⚠️ No se encontró directorio de datos procesados[/yellow]")
+                    self.console.print("[yellow]⚠️ Processed data directory not found[/yellow]")
                 else:
-                    print("⚠️ No se encontró directorio de datos procesados")
+                    print("⚠️ Processed data directory not found")
                 return
-            
+
             processed_files = list(processed_dir.glob("*.csv"))
             metadata_files = list(processed_dir.glob("metadata_*.json"))
-            
+
             if not processed_files:
                 if self.console:
-                    self.console.print("[yellow]⚠️ No se encontraron datos procesados[/yellow]")
+                    self.console.print("[yellow]⚠️ No processed data found[/yellow]")
                 else:
-                    print("⚠️ No se encontraron datos procesados")
+                    print("⚠️ No processed data found")
                 return
-            
+
             if self.console:
-                # Mostrar tabla de archivos procesados
-                table = Table(title="🔧 Datos Procesados")
-                table.add_column("Archivo", style="cyan")
-                table.add_column("Tamaño", style="green")
-                table.add_column("Filas", style="yellow")
+                # Show processed files table
+                table = Table(title="🔧 Processed Data")
+                table.add_column("File", style="cyan")
+                table.add_column("Size", style="green")
+                table.add_column("Rows", style="yellow")
                 table.add_column("Features", style="magenta")
-                table.add_column("Procesado", style="dim")
-                
+                table.add_column("Processed", style="dim")
+
                 for file in processed_files:
                     size = f"{file.stat().st_size / 1024:.1f} KB"
-                    
-                    # Buscar metadatos correspondientes
+
+                    # Find corresponding metadata
                     metadata_file = processed_dir / f"metadata_{file.stem.replace('processed_', '')}.json"
                     if metadata_file.exists():
                         try:
@@ -3864,19 +3860,19 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
                 
                 self.console.print(table)
                 
-                # Mostrar resumen de features si hay metadatos
+                # Show feature summary if metadata available
                 if metadata_files:
-                    self.console.print("\n[bold green]📊 Resumen de Features Creadas:[/bold green]")
+                    self.console.print("\n[bold green]📊 Feature Summary:[/bold green]")
                     try:
                         with open(metadata_files[0], 'r') as f:
                             sample_metadata = json.load(f)
-                        
+
                         feature_types = {
-                            'Básicas': ['timestamp', 'open', 'high', 'low', 'close', 'volume'],
-                            'Precio': [col for col in sample_metadata['columns'] if any(x in col for x in ['returns', 'price_', 'ratio'])],
-                            'Técnicas': [col for col in sample_metadata['columns'] if any(x in col for x in ['sma_', 'ema_', 'volatility_', 'above_'])],
-                            'Volumen': [col for col in sample_metadata['columns'] if 'volume' in col and col != 'volume'],
-                            'Temporales': [col for col in sample_metadata['columns'] if any(x in col for x in ['hour', 'day_', 'weekend'])],
+                            'Basic': ['timestamp', 'open', 'high', 'low', 'close', 'volume'],
+                            'Price': [col for col in sample_metadata['columns'] if any(x in col for x in ['returns', 'price_', 'ratio'])],
+                            'Technical': [col for col in sample_metadata['columns'] if any(x in col for x in ['sma_', 'ema_', 'volatility_', 'above_'])],
+                            'Volume': [col for col in sample_metadata['columns'] if 'volume' in col and col != 'volume'],
+                            'Time': [col for col in sample_metadata['columns'] if any(x in col for x in ['hour', 'day_', 'weekend'])],
                             'Lag': [col for col in sample_metadata['columns'] if '_lag_' in col],
                             'Targets': [col for col in sample_metadata['columns'] if 'target_' in col]
                         }
@@ -3888,134 +3884,134 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
                         pass
                 
             else:
-                print("\n🔧 DATOS PROCESADOS:")
+                print("\n🔧 PROCESSED DATA:")
                 for file in processed_files:
                     size = f"{file.stat().st_size / 1024:.1f} KB"
                     print(f"  • {file.name} ({size})")
-                
+
                 if metadata_files:
-                    print(f"\n📋 Metadatos disponibles: {len(metadata_files)} archivos")
-    
+                    print(f"\n📋 Available metadata: {len(metadata_files)} files")
+
         except Exception as e:
             clear_live_context()
             if self.console:
-                self.console.print(f"[red]❌ Error mostrando datos procesados: {e}[/red]")
+                self.console.print(f"[red]❌ Error showing processed data: {e}[/red]")
             else:
-                print(f"❌ Error mostrando datos procesados: {e}")
+                print(f"❌ Error showing processed data: {e}")
     
     def _configure_timeframes(self):
-        """Configurar timeframes"""
+        """Configure timeframes"""
         if self.console:
-            self.console.print("[blue]⚙️ Configurando timeframes...[/blue]")
-            self.console.print("[green]✅ Timeframes configurados: 1m, 5m, 15m, 1h, 4h, 1d[/green]")
+            self.console.print("[blue]⚙️ Configuring timeframes...[/blue]")
+            self.console.print("[green]✅ Timeframes configured: 1m, 5m, 15m, 1h, 4h, 1d[/green]")
         else:
-            print("⚙️ Configurando timeframes...")
-            print("✅ Timeframes configurados: 1m, 5m, 15m, 1h, 4h, 1d")
-    
+            print("⚙️ Configuring timeframes...")
+            print("✅ Timeframes configured: 1m, 5m, 15m, 1h, 4h, 1d")
+
     def _train_multi_timeframe(self):
-        """Entrenar modelo multi-timeframe"""
+        """Train multi-timeframe model"""
         if self.console:
-            with self.console.status("[bold green]Entrenando modelo multi-timeframe...") as status:
+            with self.console.status("[bold green]Training multi-timeframe model...") as status:
                 import time
                 time.sleep(2)
-            self.console.print("[green]✅ Entrenamiento multi-timeframe completado[/green]")
+            self.console.print("[green]✅ Multi-timeframe training completed[/green]")
         else:
-            print("🕐 Entrenando modelo multi-timeframe...")
-            print("✅ Entrenamiento multi-timeframe completado")
-    
+            print("🕐 Training multi-timeframe model...")
+            print("✅ Multi-timeframe training completed")
+
     def _show_multi_timeframe_results(self):
-        """Mostrar resultados multi-timeframe"""
+        """Show multi-timeframe results"""
         if self.console:
-            table = Table(title="🕐 Resultados Multi-Timeframe")
+            table = Table(title="🕐 Multi-Timeframe Results")
             table.add_column("Timeframe", style="cyan")
             table.add_column("Accuracy", style="green")
             table.add_column("R² Score", style="yellow")
-            
+
             timeframes = ["1m", "5m", "15m", "1h", "4h", "1d"]
             for tf in timeframes:
                 acc = f"{85 + hash(tf) % 15:.1f}%"
                 r2 = f"{0.7 + (hash(tf) % 30) / 100:.2f}"
                 table.add_row(tf, acc, r2)
-            
+
             self.console.print(table)
         else:
-            print("\n🕐 RESULTADOS MULTI-TIMEFRAME:")
+            print("\n🕐 MULTI-TIMEFRAME RESULTS:")
             timeframes = ["1m", "5m", "15m", "1h", "4h", "1d"]
             for tf in timeframes:
                 acc = f"{85 + hash(tf) % 15:.1f}%"
                 r2 = f"{0.7 + (hash(tf) % 30) / 100:.2f}"
                 print(f"  • {tf}: Accuracy {acc}, R² {r2}")
-    
+
     def _compare_timeframes(self):
-        """Comparar timeframes"""
+        """Compare timeframes"""
         if self.console:
-            self.console.print("[blue]📊 Comparando rendimiento entre timeframes...[/blue]")
-            self.console.print("[green]✅ Mejor timeframe: 1h (R² = 0.89)[/green]")
+            self.console.print("[blue]📊 Comparing performance across timeframes...[/blue]")
+            self.console.print("[green]✅ Best timeframe: 1h (R² = 0.89)[/green]")
         else:
-            print("📊 Comparando rendimiento entre timeframes...")
-            print("✅ Mejor timeframe: 1h (R² = 0.89)")
+            print("📊 Comparing performance across timeframes...")
+            print("✅ Best timeframe: 1h (R² = 0.89)")
 
     def _save_model_result(self, model_name: str, result: Dict):
-        """Guardar resultado de modelo"""
+        """Save model result"""
         try:
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
             result_file = self.results_dir / f"{model_name}_{timestamp}.json"
-            
+
             with open(result_file, 'w') as f:
                 json.dump(result, f, indent=2)
-                
+
             if self.console:
-                self.console.print(f"[green]✅ Resultado guardado: {result_file.name}[/green]")
+                self.console.print(f"[green]✅ Result saved: {result_file.name}[/green]")
             else:
-                print(f"✅ Resultado guardado: {result_file.name}")
-                
+                print(f"✅ Result saved: {result_file.name}")
+
         except Exception as e:
             clear_live_context()
             if self.console:
-                self.console.print(f"[red]❌ Error guardando resultado: {e}[/red]")
+                self.console.print(f"[red]❌ Error saving result: {e}[/red]")
             else:
-                print(f"❌ Error guardando resultado: {e}")
+                print(f"❌ Error saving result: {e}")
     
     def _show_training_result(self, model_name: str, result: Dict):
-        """Mostrar resultado de entrenamiento"""
+        """Show training result"""
         if self.console:
             if result.get('status') == 'error':
                 error_panel = Panel.fit(
-                    f"[red]❌ Error en {model_name}[/red]\n"
-                    f"[dim]{result.get('error', 'Error desconocido')}[/dim]",
+                    f"[red]❌ Error in {model_name}[/red]\n"
+                    f"[dim]{result.get('error', 'Unknown error')}[/dim]",
                     border_style="red"
                 )
                 self.console.print(error_panel)
             else:
-                # Manejar valores None o inválidos para formateo
+                # Handle None or invalid values for formatting
                 r2_score = result.get('r2_score')
                 mse = result.get('mse')
-                
-                # Formatear r2_score de manera segura
+
+                # Format r2_score safely
                 if r2_score is not None and isinstance(r2_score, (int, float)):
                     r2_str = f"{r2_score:.4f}"
                 else:
                     r2_str = "N/A"
-                
-                # Formatear mse de manera segura
+
+                # Format mse safely
                 if mse is not None and isinstance(mse, (int, float)):
                     mse_str = f"{mse:.4f}"
                 else:
                     mse_str = "N/A"
-                
+
                 success_panel = Panel.fit(
-                    f"[green]✅ {model_name} - Entrenado exitosamente[/green]\n"
+                    f"[green]✅ {model_name} - Trained successfully[/green]\n"
                     f"[cyan]R² Score:[/cyan] {r2_str}\n"
                     f"[cyan]MSE:[/cyan] {mse_str}\n"
-                    f"[cyan]Estado:[/cyan] {result.get('status', 'N/A')}",
+                    f"[cyan]Status:[/cyan] {result.get('status', 'N/A')}",
                     border_style="green"
                 )
                 self.console.print(success_panel)
         else:
             if result.get('status') == 'error':
-                print(f"❌ Error en {model_name}: {result.get('error', 'Error desconocido')}")
+                print(f"❌ Error in {model_name}: {result.get('error', 'Unknown error')}")
             else:
-                # Manejar valores None o inválidos para formateo (versión simple)
+                # Handle None or invalid values for formatting (simple version)
                 r2_score = result.get('r2_score')
                 mse = result.get('mse')
                 
@@ -4025,28 +4021,28 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
                 print(f"✅ {model_name} - R²: {r2_str}, MSE: {mse_str}")
     
     def _train_category_models(self, category: str):
-        """Entrenar todos los modelos de una categoría"""
+        """Train all models in a category"""
         if category not in self.available_models:
             if self.console:
-                self.console.print(f"[red]❌ Categoría {category} no válida[/red]")
+                self.console.print(f"[red]❌ Invalid category {category}[/red]")
             else:
-                print(f"❌ Categoría {category} no válida")
+                print(f"❌ Invalid category {category}")
             return
-        
+
         models_to_train = self.available_models[category]
         results = []
-        
+
         if self.console and RICH_AVAILABLE:
-            # Limpiar cualquier display activo antes de crear uno nuevo
+            # Clear any active display before creating new one
             clear_live_context()
-            
+
             try:
                 from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn
                 from rich.console import Console
-                
-                # Usar una instancia real de Rich Console
+
+                # Use a real Rich Console instance
                 rich_console = Console()
-                
+
                 with Progress(
                     SpinnerColumn(),
                     TextColumn("[progress.description]{task.description}"),
@@ -4054,89 +4050,89 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
                     TextColumn("[progress.percentage]{task.percentage:>3.0f}%"),
                     console=rich_console
                 ) as progress:
-                    task = progress.add_task(f"Entrenando modelos {category}...", total=len(models_to_train))
-                    
+                    task = progress.add_task(f"Training {category} models...", total=len(models_to_train))
+
                     for model_name in models_to_train:
-                        progress.update(task, description=f"Entrenando {model_name}...")
+                        progress.update(task, description=f"Training {model_name}...")
                         result = self._execute_model_training(model_name, category)
                         results.append(result)
                         self._save_model_result(model_name, result)
                         progress.advance(task)
-                
-                # Limpiar contexto después del uso
+
+                # Clear context after use
                 clear_live_context()
             except Exception as e:
-                # Si falla Rich, usar método simple
+                # If Rich fails, use simple method
                 clear_live_context()
                 for i, model_name in enumerate(models_to_train, 1):
-                    print(f"[{i}/{len(models_to_train)}] Entrenando {model_name}...")
+                    print(f"[{i}/{len(models_to_train)}] Training {model_name}...")
                     result = self._execute_model_training(model_name, category)
                     results.append(result)
                     self._save_model_result(model_name, result)
         else:
             for i, model_name in enumerate(models_to_train, 1):
-                print(f"[{i}/{len(models_to_train)}] Entrenando {model_name}...")
+                print(f"[{i}/{len(models_to_train)}] Training {model_name}...")
                 result = self._execute_model_training(model_name, category)
                 results.append(result)
                 self._save_model_result(model_name, result)
-        
-        # Mostrar resumen
+
+        # Show summary
         if self.console:
-            summary_table = Table(title=f"📊 Resumen {category.upper()}", show_header=True)
-            summary_table.add_column("Modelo", style="cyan")
+            summary_table = Table(title=f"📊 Summary {category.upper()}", show_header=True)
+            summary_table.add_column("Model", style="cyan")
             summary_table.add_column("R² Score", style="green")
-            summary_table.add_column("Estado", style="white")
-            
+            summary_table.add_column("Status", style="white")
+
             for result in results:
                 status_icon = "✅" if result.get('status') == 'completed' else "❌"
-                
-                # Formateo seguro de r2_score
+
+                # Safe r2_score formatting
                 r2_score = result.get('r2_score', 0)
                 r2_str = f"{r2_score:.4f}" if r2_score is not None and isinstance(r2_score, (int, float)) else "N/A"
-                
+
                 summary_table.add_row(
                     result.get('model', 'N/A'),
                     r2_str,
                     f"{status_icon} {result.get('status', 'N/A')}"
                 )
-            
+
             self.console.print(summary_table)
         else:
-            print(f"\n📊 RESUMEN {category.upper()}:")
+            print(f"\n📊 SUMMARY {category.upper()}:")
             for result in results:
                 status_icon = "✅" if result.get('status') == 'completed' else "❌"
-                
-                # Formateo seguro de r2_score
+
+                # Safe r2_score formatting
                 r2_score = result.get('r2_score', 0)
                 r2_str = f"{r2_score:.4f}" if r2_score is not None and isinstance(r2_score, (int, float)) else "N/A"
-                
+
                 print(f"{status_icon} {result.get('model', 'N/A')}: R² {r2_str}")
     
     def _train_all_models(self):
-        """Entrenar todos los modelos disponibles"""
+        """Train all available models"""
         if self.console:
-            confirm = Confirm.ask("¿Entrenar TODOS los modelos? Esto puede tomar mucho tiempo")
+            confirm = Confirm.ask("Train ALL models? This may take a long time")
             if not confirm:
                 return
         else:
-            confirm = input("¿Entrenar TODOS los modelos? (y/N): ").lower()
+            confirm = input("Train ALL models? (y/N): ").lower()
             if confirm != 'y':
                 return
-        
+
         total_models = sum(len(models) for models in self.available_models.values())
         all_results = []
-        
+
         if self.console and RICH_AVAILABLE:
-            # Limpiar cualquier display activo antes de crear uno nuevo
+            # Clear any active display before creating new one
             clear_live_context()
-            
+
             try:
                 from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn
                 from rich.console import Console
-                
-                # Usar una instancia real de Rich Console
+
+                # Use a real Rich Console instance
                 rich_console = Console()
-                
+
                 with Progress(
                     SpinnerColumn(),
                     TextColumn("[progress.description]{task.description}"),
@@ -4144,26 +4140,26 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
                     TextColumn("[progress.percentage]{task.percentage:>3.0f}%"),
                     console=rich_console
                 ) as progress:
-                    main_task = progress.add_task("Entrenando todos los modelos...", total=total_models)
-                    
+                    main_task = progress.add_task("Training all models...", total=total_models)
+
                     for category, models in self.available_models.items():
                         for model_name in models:
-                            progress.update(main_task, description=f"Entrenando {model_name} ({category})...")
+                            progress.update(main_task, description=f"Training {model_name} ({category})...")
                             result = self._execute_model_training(model_name, category)
                             all_results.append(result)
                             self._save_model_result(model_name, result)
                             progress.advance(main_task)
-                
-                # Limpiar contexto después del uso
+
+                # Clear context after use
                 clear_live_context()
             except Exception as e:
-                # Si falla Rich, usar método simple
+                # If Rich fails, use simple method
                 clear_live_context()
                 count = 0
                 for category, models in self.available_models.items():
                     for model_name in models:
                         count += 1
-                        print(f"[{count}/{total_models}] Entrenando {model_name} ({category})...")
+                        print(f"[{count}/{total_models}] Training {model_name} ({category})...")
                         result = self._execute_model_training(model_name, category)
                         all_results.append(result)
                         self._save_model_result(model_name, result)
@@ -4172,40 +4168,40 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
             for category, models in self.available_models.items():
                 for model_name in models:
                     count += 1
-                    print(f"[{count}/{total_models}] Entrenando {model_name} ({category})...")
+                    print(f"[{count}/{total_models}] Training {model_name} ({category})...")
                     result = self._execute_model_training(model_name, category)
                     all_results.append(result)
                     self._save_model_result(model_name, result)
-        
-        # Mostrar resumen final
+
+        # Show final summary
         successful = [r for r in all_results if r.get('status') == 'completed']
         failed = [r for r in all_results if r.get('status') == 'error']
-        
-        # Calcular mejor R² de manera segura
+
+        # Safely calculate best R²
         best_r2 = 0
         if successful:
             r2_scores = [r.get('r2_score', 0) for r in successful if r.get('r2_score') is not None and isinstance(r.get('r2_score'), (int, float))]
             best_r2 = max(r2_scores) if r2_scores else 0
-        
+
         if self.console:
             final_panel = Panel.fit(
-                f"[green]✅ Entrenamiento completado[/green]\n"
-                f"[cyan]Exitosos:[/cyan] {len(successful)}/{total_models}\n"
-                f"[cyan]Fallidos:[/cyan] {len(failed)}/{total_models}\n"
-                f"[cyan]Mejor R²:[/cyan] {best_r2:.4f}",
-                title="🎯 Resumen Final",
+                f"[green]✅ Training completed[/green]\n"
+                f"[cyan]Successful:[/cyan] {len(successful)}/{total_models}\n"
+                f"[cyan]Failed:[/cyan] {len(failed)}/{total_models}\n"
+                f"[cyan]Best R²:[/cyan] {best_r2:.4f}",
+                title="🎯 Final Summary",
                 border_style="green"
             )
             self.console.print(final_panel)
         else:
-            print("\n🎯 RESUMEN FINAL:")
-            print(f"✅ Exitosos: {len(successful)}/{total_models}")
-            print(f"❌ Fallidos: {len(failed)}/{total_models}")
-            print(f"🏆 Mejor R²: {best_r2:.4f}")
+            print("\n🎯 FINAL SUMMARY:")
+            print(f"✅ Successful: {len(successful)}/{total_models}")
+            print(f"❌ Failed: {len(failed)}/{total_models}")
+            print(f"🏆 Best R²: {best_r2:.4f}")
     
     def run(self):
-        """Ejecutar sistema principal"""
-        print("🔥🔥🔥 EJECUTANDO MÉTODO RUN DEL MAIN_PROFESSIONAL.PY ACTUAL 🔥🔥🔥")
+        """Run main system"""
+        print("🔥🔥🔥 RUNNING main_professional.py RUN METHOD 🔥🔥🔥")
         if not self.environment_status:
             self.initialize_system()
         
@@ -4239,15 +4235,15 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
                     self.show_system_status()
                 else:
                     if self.console:
-                        self.console.print("[red]❌ Opción no válida[/red]")
+                        self.console.print("[red]❌ Invalid option[/red]")
                     else:
-                        print("❌ Opción no válida")
-                
+                        print("❌ Invalid option")
+
                 if choice not in ["h", "s"]:
                     if self.console:
-                        self.console.input("\n[dim]Presiona Enter para continuar...[/dim]")
+                        self.console.input("\n[dim]Press Enter to continue...[/dim]")
                     else:
-                        input("\nPresiona Enter para continuar...")
+                        input("\nPress Enter to continue...")
                         
             except KeyboardInterrupt:
                 break
@@ -4259,22 +4255,22 @@ Resultados guardados: {len(list(self.results_dir.glob('*.json')))}
                     print(f"❌ Error: {e}")
         
         if self.console:
-            self.console.print("\n[green]👋 ¡Hasta luego![/green]")
+            self.console.print("\n[green]👋 Goodbye![/green]")
         else:
-            print("\n👋 ¡Hasta luego!")
+            print("\n👋 Goodbye!")
 
 def main():
-    """Función principal"""
-    print("🔍 DEBUG: Ejecutando main_professional.py")
-    print(f"🔍 DEBUG: Archivo = {__file__}")
+    """Main function"""
+    print("🔍 DEBUG: Running main_professional.py")
+    print(f"🔍 DEBUG: File = {__file__}")
     try:
         system = HyperionMainSystem()
         system.run()
     except KeyboardInterrupt:
-        print("\n👋 Salida por usuario")
+        print("\n👋 Exiting")
     except Exception as e:
         clear_live_context()
-        print(f"❌ Error crítico: {e}")
+        print(f"❌ Critical error: {e}")
         sys.exit(1)
 
 if __name__ == "__main__":

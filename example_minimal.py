@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-🎯 HYPERION3 - EJEMPLO MÍNIMO FUNCIONAL
-Tutorial: Tu primer bot en 5 minutos (sin APIs, datos incluidos)
+🎯 HYPERION3 - MINIMAL FUNCTIONAL EXAMPLE
+Tutorial: Your first bot in 5 minutes (no APIs, data included)
 """
 
 import json
@@ -11,23 +11,23 @@ from datetime import datetime, timedelta
 import os
 
 def create_sample_data():
-    """Crear datos de ejemplo para testing"""
-    print("📊 Creando datos de ejemplo...")
-    
-    # Generar 1000 puntos de datos simulados de BTC
-    np.random.seed(42)  # Para reproducibilidad
+    """Create sample data for testing"""
+    print("📊 Creating sample data...")
+
+    # Generate 1000 simulated BTC data points
+    np.random.seed(42)  # For reproducibility
     dates = pd.date_range(start='2024-01-01', periods=1000, freq='1H')
-    
-    # Simular precio de BTC con tendencia y volatilidad
-    price = 50000  # Precio inicial
-    returns = np.random.normal(0.0001, 0.02, 1000)  # Returns con drift positivo
+
+    # Simulate BTC price with trend and volatility
+    price = 50000  # Initial price
+    returns = np.random.normal(0.0001, 0.02, 1000)  # Returns with positive drift
     prices = []
-    
+
     for i, ret in enumerate(returns):
         price = price * (1 + ret)
         prices.append(price)
-    
-    # Crear OHLCV data
+
+    # Create OHLCV data
     df = pd.DataFrame({
         'timestamp': dates,
         'open': prices,
@@ -36,104 +36,104 @@ def create_sample_data():
         'close': prices,
         'volume': np.random.uniform(1000000, 5000000, 1000)
     })
-    
-    # Asegurar que high >= low >= close y open
+
+    # Ensure high >= low >= close and open
     for i in range(len(df)):
         high = max(df.iloc[i]['open'], df.iloc[i]['close'])
         low = min(df.iloc[i]['open'], df.iloc[i]['close'])
         df.at[i, 'high'] = max(df.iloc[i]['high'], high)
         df.at[i, 'low'] = min(df.iloc[i]['low'], low)
-    
+
     return df
 
 def simple_strategy(df):
-    """Estrategia simple: comprar cuando RSI < 30, vender cuando RSI > 70"""
-    print("🧠 Calculando indicadores técnicos...")
-    
-    # Calcular RSI simple
+    """Simple strategy: buy when RSI < 30, sell when RSI > 70"""
+    print("🧠 Computing technical indicators...")
+
+    # Compute simple RSI
     delta = df['close'].diff()
     gain = (delta.where(delta > 0, 0)).rolling(window=14).mean()
     loss = (-delta.where(delta < 0, 0)).rolling(window=14).mean()
     rs = gain / loss
     rsi = 100 - (100 / (1 + rs))
-    
-    # Calcular SMA
+
+    # Compute SMA
     sma_20 = df['close'].rolling(window=20).mean()
-    
-    # Generar señales
+
+    # Generate signals
     signals = []
-    position = 0  # 0 = sin posición, 1 = long, -1 = short
-    
+    position = 0  # 0 = no position, 1 = long, -1 = short
+
     for i in range(len(df)):
-        if i < 20:  # Esperar datos suficientes
+        if i < 20:  # Wait for enough data
             signals.append(0)
             continue
-            
+
         current_rsi = rsi.iloc[i]
         current_price = df.iloc[i]['close']
         current_sma = sma_20.iloc[i]
-        
-        # Lógica simple de trading
+
+        # Simple trading logic
         if current_rsi < 30 and current_price > current_sma and position != 1:
-            signals.append(1)  # Señal de compra
+            signals.append(1)  # Buy signal
             position = 1
         elif current_rsi > 70 and position == 1:
-            signals.append(-1)  # Señal de venta
+            signals.append(-1)  # Sell signal
             position = 0
         else:
-            signals.append(0)  # Sin señal
-    
+            signals.append(0)  # No signal
+
     return signals, rsi
 
 def backtest_simple(df, signals):
-    """Backtest simple de la estrategia"""
-    print("🧪 Ejecutando backtest...")
-    
+    """Simple backtest of the strategy"""
+    print("🧪 Running backtest...")
+
     initial_balance = 10000
     balance = initial_balance
     position = 0
     trades = []
     equity_curve = [initial_balance]
-    
+
     for i, signal in enumerate(signals):
         current_price = df.iloc[i]['close']
-        
-        if signal == 1 and position == 0:  # Comprar
+
+        if signal == 1 and position == 0:  # Buy
             position = balance / current_price
             balance = 0
-            trades.append(f"COMPRA: {position:.4f} BTC a ${current_price:.2f}")
-            
-        elif signal == -1 and position > 0:  # Vender
+            trades.append(f"BUY: {position:.4f} BTC at ${current_price:.2f}")
+
+        elif signal == -1 and position > 0:  # Sell
             balance = position * current_price
-            trades.append(f"VENTA: {position:.4f} BTC a ${current_price:.2f} - Profit: ${balance - initial_balance:.2f}")
+            trades.append(f"SELL: {position:.4f} BTC at ${current_price:.2f} - Profit: ${balance - initial_balance:.2f}")
             position = 0
-        
-        # Calcular equity actual
+
+        # Compute current equity
         current_equity = balance if position == 0 else position * current_price
         equity_curve.append(current_equity)
-    
-    # Cerrar posición final si es necesario
+
+    # Close final position if necessary
     if position > 0:
         final_price = df.iloc[-1]['close']
         balance = position * final_price
-        trades.append(f"CIERRE FINAL: {position:.4f} BTC a ${final_price:.2f}")
-    
+        trades.append(f"FINAL CLOSE: {position:.4f} BTC at ${final_price:.2f}")
+
     return balance, trades, equity_curve
 
 def analyze_results(initial_balance, final_balance, trades, equity_curve):
-    """Analizar resultados del backtest"""
+    """Analyze backtest results"""
     print("\n" + "="*50)
-    print("📊 RESULTADOS DEL BACKTEST")
+    print("📊 BACKTEST RESULTS")
     print("="*50)
-    
+
     total_return = (final_balance - initial_balance) / initial_balance * 100
-    
-    print(f"💰 Balance inicial: ${initial_balance:,.2f}")
-    print(f"💰 Balance final: ${final_balance:,.2f}")
-    print(f"📈 Retorno total: {total_return:.2f}%")
-    print(f"🔄 Número de trades: {len([t for t in trades if 'VENTA' in t])}")
-    
-    # Calcular máximo drawdown
+
+    print(f"💰 Initial balance: ${initial_balance:,.2f}")
+    print(f"💰 Final balance: ${final_balance:,.2f}")
+    print(f"📈 Total return: {total_return:.2f}%")
+    print(f"🔄 Number of trades: {len([t for t in trades if 'SELL' in t])}")
+
+    # Compute max drawdown
     peak = initial_balance
     max_dd = 0
     for equity in equity_curve:
@@ -142,46 +142,46 @@ def analyze_results(initial_balance, final_balance, trades, equity_curve):
         drawdown = (peak - equity) / peak * 100
         if drawdown > max_dd:
             max_dd = drawdown
-    
-    print(f"📉 Máximo Drawdown: {max_dd:.2f}%")
-    
-    print("\n🔄 Historial de trades:")
-    for trade in trades[:5]:  # Mostrar primeros 5
+
+    print(f"📉 Max Drawdown: {max_dd:.2f}%")
+
+    print("\n🔄 Trade history:")
+    for trade in trades[:5]:  # Show first 5
         print(f"  {trade}")
     if len(trades) > 5:
-        print(f"  ... y {len(trades) - 5} trades más")
+        print(f"  ... and {len(trades) - 5} more trades")
 
 def main():
-    """Ejemplo principal"""
-    print("🚀 HYPERION3 - EJEMPLO MÍNIMO")
+    """Main example"""
+    print("🚀 HYPERION3 - MINIMAL EXAMPLE")
     print("=" * 40)
-    print("🎯 Este ejemplo NO requiere APIs ni configuración compleja")
-    print("📊 Usa datos simulados y una estrategia simple")
-    print("⚠️  Es solo para demostración - NO uses en dinero real")
+    print("🎯 This example does NOT require APIs or complex configuration")
+    print("📊 Uses simulated data and a simple strategy")
+    print("⚠️  Demonstration only - DO NOT use with real money")
     print()
-    
+
     try:
-        # 1. Crear datos de ejemplo
+        # 1. Create sample data
         df = create_sample_data()
-        
-        # 2. Aplicar estrategia simple
+
+        # 2. Apply simple strategy
         signals, rsi = simple_strategy(df)
-        
-        # 3. Ejecutar backtest
+
+        # 3. Run backtest
         final_balance, trades, equity_curve = backtest_simple(df, signals)
-        
-        # 4. Analizar resultados
+
+        # 4. Analyze results
         analyze_results(10000, final_balance, trades, equity_curve)
-        
-        print("\n✅ ¡Ejemplo completado exitosamente!")
-        print("🎓 Próximos pasos:")
-        print("   1. Explora la configuración avanzada con: python main.py")
-        print("   2. Lee la documentación en docs/")
-        print("   3. Experimenta con datos reales (con MUCHO cuidado)")
-        
+
+        print("\n✅ Example completed successfully!")
+        print("🎓 Next steps:")
+        print("   1. Explore advanced configuration with: python main.py")
+        print("   2. Read the documentation in docs/")
+        print("   3. Experiment with real data (with EXTREME caution)")
+
     except Exception as e:
-        print(f"❌ Error en el ejemplo: {e}")
-        print("🔧 Verifica que tienes numpy y pandas instalados:")
+        print(f"❌ Error in example: {e}")
+        print("🔧 Verify numpy and pandas are installed:")
         print("   pip install numpy pandas")
 
 if __name__ == "__main__":

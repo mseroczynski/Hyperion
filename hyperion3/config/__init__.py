@@ -16,27 +16,27 @@ from .yaml_utils import load_config, save_config
 
 def get_config(config_or_dict=None):
     """
-    Obtiene la configuración del sistema.
+    Get the system configuration.
 
     Args:
-        config_or_dict: Puede ser:
-            - None: Retorna configuración por defecto
-            - Un objeto con método to_dict()
-            - Un diccionario con la configuración
-            - Una ruta a un archivo JSON/YAML con la configuración
+        config_or_dict: Can be:
+            - None: Returns default configuration
+            - An object with to_dict() method
+            - A dict with the configuration
+            - A path to a JSON/YAML configuration file
 
     Returns:
-        HyperionV2Config: La configuración del sistema
+        HyperionV2Config: The system configuration
     """
     if config_or_dict is None:
-        return HyperionV2Config()  # Retorna configuración por defecto
+        return HyperionV2Config()  # Returns default configuration
 
     if hasattr(config_or_dict, "to_dict"):
         config_dict = config_or_dict.to_dict()
     elif isinstance(config_or_dict, dict):
         config_dict = config_or_dict
     else:
-        # Se espera un str, bytes o os.PathLike (por ejemplo, un archivo de configuración)
+        # Expects str, bytes, or os.PathLike (e.g., a config file)
         with open(config_or_dict, "r") as f:
             config_dict = json.load(f)
 

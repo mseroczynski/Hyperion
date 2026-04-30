@@ -66,7 +66,7 @@ setup(
     python_requires=">=3.8",
     author="Hyperion Team",
     author_email="HyperionGanador@proton.me",
-    description="Hyperion3 - Framework de Trading Algorítmico Forjado en la Obsesión",
+    description="Hyperion3 - Algorithmic Trading Framework Forged in Obsession",
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/Ganador1/Hyperion",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-🎯 LIVE DISPLAY MANAGER MEJORADO
-Manager centralizado para prevenir conflictos de Rich Live displays
+🎯 IMPROVED LIVE DISPLAY MANAGER
+Centralized manager to prevent Rich Live display conflicts
 """
 
 from rich.live import Live as RichLive
@@ -11,7 +11,7 @@ import time
 from typing import Optional, Any
 
 class LiveDisplayManager:
-    """Manager centralizado para Rich Live displays"""
+    """Centralized manager for Rich Live displays"""
     
     _active_live: Optional[RichLive] = None
     _lock = threading.Lock()
@@ -19,10 +19,10 @@ class LiveDisplayManager:
     
     @classmethod
     def get_live(cls, *args, **kwargs) -> RichLive:
-        """Obtener instancia Live única"""
+        """Get unique Live instance"""
         with cls._lock:
             if cls._active_live is not None:
-                # Si hay un Live activo, esperar a que termine
+                # If there's an active Live, wait for it to finish
                 try:
                     cls._active_live.stop()
                 except:
@@ -34,7 +34,7 @@ class LiveDisplayManager:
     
     @classmethod
     def clear_live(cls):
-        """Limpiar Live activo"""
+        """Clear active Live"""
         with cls._lock:
             if cls._active_live is not None:
                 try:
@@ -45,11 +45,11 @@ class LiveDisplayManager:
     
     @classmethod
     def is_active(cls) -> bool:
-        """Verificar si hay un Live activo"""
+        """Check if there is an active Live"""
         return cls._active_live is not None
 
 class SafeLive:
-    """Wrapper seguro para Rich Live"""
+    """Safe wrapper for Rich Live"""
     
     def __init__(self, *args, **kwargs):
         self.args = args

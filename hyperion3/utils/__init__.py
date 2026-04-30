@@ -1,5 +1,5 @@
 """
-Módulo de utilidades para Hyperion V2
+Utility module for Hyperion V2
 """
 
 from .metrics import *
